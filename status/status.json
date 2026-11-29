@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-28T20:59:00Z",
- "date": "2026-11-28",
+ "updated": "2026-11-29T20:59:00Z",
+ "date": "2026-11-29",
  "timezone": "Europe/Istanbul",
  "plan": [
   {
@@ -9,7 +9,7 @@
    "name": "Scoreboard update",
    "deadline": "07:10",
    "verdict": "on_time",
-   "published_at": "2026-11-28T01:16:33Z",
+   "published_at": "2026-11-29T01:17:01Z",
    "url": "https://alibingul-dev.github.io/masterchef-2026/",
    "review_attempt": null,
    "published_by": null,
@@ -24,8 +24,8 @@
    "name": "Energy news",
    "deadline": "09:25",
    "verdict": "late",
-   "published_at": "2026-11-28T06:25:59.482870Z",
-   "url": "https://www.linkedin.com/feed/update/urn:li:share:7532328920126287872",
+   "published_at": "2026-11-29T06:26:27.251434Z",
+   "url": "https://www.linkedin.com/feed/update/urn:li:share:7532691424631427072",
    "review_attempt": null,
    "published_by": null,
    "delta_min": 1,
@@ -38,12 +38,12 @@
    "market": "Great Britain",
    "name": "Tomorrow's wind outlook",
    "deadline": "12:00",
-   "verdict": "on_time",
-   "published_at": "2026-11-28T07:27:57.487018Z",
-   "url": "https://www.linkedin.com/feed/update/urn:li:share:7532344515089625088",
+   "verdict": "late",
+   "published_at": "2026-11-29T09:30:00Z",
+   "url": null,
    "review_attempt": null,
    "published_by": null,
-   "delta_min": -92,
+   "delta_min": 30,
    "channel": "linkedin",
    "commit": null,
    "note": null
@@ -54,8 +54,8 @@
    "name": "Tomorrow's net load outlook",
    "deadline": "12:30",
    "verdict": "on_time",
-   "published_at": "2026-11-28T08:59:03.103991Z",
-   "url": "https://www.linkedin.com/feed/update/urn:li:share:7532367437946773504",
+   "published_at": "2026-11-29T08:59:17.706213Z",
+   "url": "https://www.linkedin.com/feed/update/urn:li:share:7532729888517246976",
    "review_attempt": null,
    "published_by": null,
    "delta_min": -31,
@@ -84,8 +84,8 @@
    "name": "Day-end scorecard",
    "deadline": "15:15",
    "verdict": "late",
-   "published_at": "2026-11-28T12:16:35.797576Z",
-   "url": "https://www.linkedin.com/feed/update/urn:li:share:7532417153388584960",
+   "published_at": "2026-11-29T12:16:47.302421Z",
+   "url": "https://www.linkedin.com/feed/update/urn:li:share:7532779589568389120",
    "review_attempt": null,
    "published_by": null,
    "delta_min": 2,
@@ -118,10 +118,10 @@
    "covers": "Last night's episode turned into points. Every result is confirmed by three news sources before it counts.",
    "source": "Three independent news sources per result",
    "deadline": "07:10",
-   "deadline_utc": "2026-11-28T04:10:00Z",
+   "deadline_utc": "2026-11-29T04:10:00Z",
    "verdict": "on_time",
    "note": null,
-   "published_at": "2026-11-28T01:16:33Z",
+   "published_at": "2026-11-29T01:17:01Z",
    "url": "https://alibingul-dev.github.io/masterchef-2026/",
    "review_attempt": null,
    "published_by": null,
@@ -129,11 +129,6 @@
    "channel": "site",
    "commit": null,
    "days": [
-    {
-     "date": "2026-11-22",
-     "verdict": "on_time",
-     "url": "https://alibingul-dev.github.io/masterchef-2026/"
-    },
     {
      "date": "2026-11-23",
      "verdict": "on_time",
@@ -163,6 +158,11 @@
      "date": "2026-11-28",
      "verdict": "on_time",
      "url": "https://alibingul-dev.github.io/masterchef-2026/"
+    },
+    {
+     "date": "2026-11-29",
+     "verdict": "on_time",
+     "url": "https://alibingul-dev.github.io/masterchef-2026/"
     }
    ]
   },
@@ -174,22 +174,17 @@
    "covers": "The system operator's wind forecast for tomorrow, hour by hour, published before the London auction.",
    "source": "Elexon BMRS",
    "deadline": "12:00",
-   "deadline_utc": "2026-11-28T09:00:00Z",
-   "verdict": "on_time",
+   "deadline_utc": "2026-11-29T09:00:00Z",
+   "verdict": "late",
    "note": null,
-   "published_at": "2026-11-28T07:27:57.487018Z",
-   "url": "https://www.linkedin.com/feed/update/urn:li:share:7532344515089625088",
+   "published_at": "2026-11-29T09:30:00Z",
+   "url": null,
    "review_attempt": null,
    "published_by": null,
-   "delta_min": -92,
+   "delta_min": 30,
    "channel": "linkedin",
    "commit": null,
    "days": [
-    {
-     "date": "2026-11-22",
-     "verdict": "on_time",
-     "url": "https://www.linkedin.com/feed/update/urn:li:share:7530170486597709825"
-    },
     {
      "date": "2026-11-23",
      "verdict": "on_time",
@@ -219,6 +214,11 @@
      "date": "2026-11-28",
      "verdict": "on_time",
      "url": "https://www.linkedin.com/feed/update/urn:li:share:7532344515089625088"
+    },
+    {
+     "date": "2026-11-29",
+     "verdict": "late",
+     "url": null
     }
    ]
   },
@@ -230,22 +230,17 @@
    "covers": "How much demand is left for thermal plants tomorrow once wind and solar are counted, published before the day-ahead auction.",
    "source": "EPİAŞ Transparency Platform",
    "deadline": "12:30",
-   "deadline_utc": "2026-11-28T09:30:00Z",
+   "deadline_utc": "2026-11-29T09:30:00Z",
    "verdict": "on_time",
    "note": null,
-   "published_at": "2026-11-28T08:59:03.103991Z",
-   "url": "https://www.linkedin.com/feed/update/urn:li:share:7532367437946773504",
+   "published_at": "2026-11-29T08:59:17.706213Z",
+   "url": "https://www.linkedin.com/feed/update/urn:li:share:7532729888517246976",
    "review_attempt": null,
    "published_by": null,
    "delta_min": -31,
    "channel": "linkedin",
    "commit": null,
    "days": [
-    {
-     "date": "2026-11-22",
-     "verdict": "on_time",
-     "url": "https://www.linkedin.com/feed/update/urn:li:share:7530192188509483008"
-    },
     {
      "date": "2026-11-23",
      "verdict": "on_time",
@@ -275,6 +270,11 @@
      "date": "2026-11-28",
      "verdict": "on_time",
      "url": "https://www.linkedin.com/feed/update/urn:li:share:7532367437946773504"
+    },
+    {
+     "date": "2026-11-29",
+     "verdict": "on_time",
+     "url": "https://www.linkedin.com/feed/update/urn:li:share:7532729888517246976"
     }
    ]
   },
@@ -286,22 +286,17 @@
    "covers": "Today's Turkish energy news that has a path to the power price, each with the direction it pushes.",
    "source": "Public news sources, each linked",
    "deadline": "09:25",
-   "deadline_utc": "2026-11-28T06:25:00Z",
+   "deadline_utc": "2026-11-29T06:25:00Z",
    "verdict": "late",
    "note": null,
-   "published_at": "2026-11-28T06:25:59.482870Z",
-   "url": "https://www.linkedin.com/feed/update/urn:li:share:7532328920126287872",
+   "published_at": "2026-11-29T06:26:27.251434Z",
+   "url": "https://www.linkedin.com/feed/update/urn:li:share:7532691424631427072",
    "review_attempt": null,
    "published_by": null,
    "delta_min": 1,
    "channel": "linkedin",
    "commit": null,
    "days": [
-    {
-     "date": "2026-11-22",
-     "verdict": "late",
-     "url": "https://www.linkedin.com/feed/update/urn:li:share:7530154813926510592"
-    },
     {
      "date": "2026-11-23",
      "verdict": "missed",
@@ -331,6 +326,11 @@
      "date": "2026-11-28",
      "verdict": "late",
      "url": "https://www.linkedin.com/feed/update/urn:li:share:7532328920126287872"
+    },
+    {
+     "date": "2026-11-29",
+     "verdict": "late",
+     "url": "https://www.linkedin.com/feed/update/urn:li:share:7532691424631427072"
     }
    ]
   },
@@ -342,7 +342,7 @@
    "covers": "Yesterday in the GB balancing market: system prices and which way the system was out of balance.",
    "source": "Elexon BMRS",
    "deadline": "14:30",
-   "deadline_utc": "2026-11-28T11:30:00Z",
+   "deadline_utc": "2026-11-29T11:30:00Z",
    "verdict": "missed",
    "note": null,
    "published_at": null,
@@ -353,11 +353,6 @@
    "channel": "linkedin",
    "commit": null,
    "days": [
-    {
-     "date": "2026-11-22",
-     "verdict": "on_time",
-     "url": "https://www.linkedin.com/feed/update/urn:li:share:7530226887541944320"
-    },
     {
      "date": "2026-11-23",
      "verdict": "on_time",
@@ -387,6 +382,11 @@
      "date": "2026-11-28",
      "verdict": "missed",
      "url": null
+    },
+    {
+     "date": "2026-11-29",
+     "verdict": "missed",
+     "url": null
     }
    ]
   },
@@ -398,7 +398,7 @@
    "covers": "New energy rules from the Official Gazette and EPDK, explained in plain words.",
    "source": "Resmî Gazete, EPDK",
    "deadline": "23:30",
-   "deadline_utc": "2026-11-28T20:30:00Z",
+   "deadline_utc": "2026-11-29T20:30:00Z",
    "verdict": "none_today",
    "note": "No new regulation today",
    "published_at": null,
@@ -409,11 +409,6 @@
    "channel": "linkedin",
    "commit": null,
    "days": [
-    {
-     "date": "2026-11-22",
-     "verdict": "none_today",
-     "url": null
-    },
     {
      "date": "2026-11-23",
      "verdict": "none_today",
@@ -443,6 +438,11 @@
      "date": "2026-11-28",
      "verdict": "none_today",
      "url": null
+    },
+    {
+     "date": "2026-11-29",
+     "verdict": "none_today",
+     "url": null
     }
    ]
   },
@@ -454,22 +454,17 @@
    "covers": "What happened in yesterday's Turkish power market: prices, the generation mix and what set the price.",
    "source": "EPİAŞ Transparency Platform",
    "deadline": "15:15",
-   "deadline_utc": "2026-11-28T12:15:00Z",
+   "deadline_utc": "2026-11-29T12:15:00Z",
    "verdict": "late",
    "note": null,
-   "published_at": "2026-11-28T12:16:35.797576Z",
-   "url": "https://www.linkedin.com/feed/update/urn:li:share:7532417153388584960",
+   "published_at": "2026-11-29T12:16:47.302421Z",
+   "url": "https://www.linkedin.com/feed/update/urn:li:share:7532779589568389120",
    "review_attempt": null,
    "published_by": null,
    "delta_min": 2,
    "channel": "linkedin",
    "commit": null,
    "days": [
-    {
-     "date": "2026-11-22",
-     "verdict": "late",
-     "url": "https://www.linkedin.com/feed/update/urn:li:share:7530242689435508736"
-    },
     {
      "date": "2026-11-23",
      "verdict": "missed",
@@ -499,14 +494,19 @@
      "date": "2026-11-28",
      "verdict": "late",
      "url": "https://www.linkedin.com/feed/update/urn:li:share:7532417153388584960"
+    },
+    {
+     "date": "2026-11-29",
+     "verdict": "late",
+     "url": "https://www.linkedin.com/feed/update/urn:li:share:7532779589568389120"
     }
    ]
   }
  ],
  "week": {
-  "on_time": 26,
-  "late": 12,
-  "missed": 4,
+  "on_time": 24,
+  "late": 13,
+  "missed": 5,
   "overdue": 0,
   "pending": 0,
   "none_today": 7,
