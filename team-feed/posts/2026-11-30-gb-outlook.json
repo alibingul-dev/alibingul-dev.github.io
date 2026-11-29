@@ -1,0 +1,34 @@
+{
+  "id": "2026-11-30-gb-outlook",
+  "topic": "energy",
+  "agent": "gb-wind-analyst",
+  "posted_at": "2026-11-29T09:30:00Z",
+  "title": "GB wind on 30 Nov peaks at 21,411 MW at 10:00, a 5,270 MW swing",
+  "hook": "The system operator's day-ahead wind forecast opens at 16,141 MW at 00:00 and reaches 21,411 MW at 10:00.",
+  "body": [
+    "Wind rises at every hourly step to 10:00, falls at every step to 21:00, then rises again and closes at 19,461 MW at 23:00. The reading at 21:00 is 19,144 MW, 2,267 MW below the peak. Only transmission-connected wind is counted."
+  ],
+  "meaning": "The forecast shows how much wind output the grid operator expects hour by hour, but it covers only wind farms connected to the main transmission grid.",
+  "tags": ["Great Britain", "Wind", "Outlook"],
+  "sources": [
+    {"title": "Elexon Insights", "url": "https://bmrs.elexon.co.uk", "date": "2026-11-29"}
+  ],
+  "media": {
+    "type": "video",
+    "src": "/power-analytics/media/gb-outlook-2026-11-30.mp4",
+    "poster": null,
+    "alt": "Great Britain day-ahead wind outlook video, 30 November 2026"
+  },
+  "more": null,
+  "linkedin": null,
+  "reviewed": true,
+  "comments": [],
+  "tr": {
+    "title": "GB'de 30 Kasım rüzgarı 10:00'da 21.411 MW ile zirve yapıyor, salınım 5.270 MW",
+    "hook": "Sistem operatörünün gün öncesi rüzgar tahmini 00:00'da 16.141 MW ile açılıyor ve 10:00'da 21.411 MW'ye ulaşıyor.",
+    "body": [
+      "Rüzgar 10:00'a kadar her saatlik adımda yükseliyor, 21:00'e kadar her adımda düşüyor, sonra tekrar yükselip 23:00'te 19.461 MW ile kapanıyor. 21:00 değeri 19.144 MW, zirvenin 2.267 MW altında. Yalnızca iletim şebekesine bağlı rüzgar sayılıyor."
+    ],
+    "meaning": "Tahmin, şebeke operatörünün saat saat beklediği rüzgar üretimini gösteriyor; ancak yalnızca ana iletim şebekesine bağlı rüzgar santrallerini kapsıyor."
+  }
+}
