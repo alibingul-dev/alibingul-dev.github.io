@@ -1,0 +1,34 @@
+{
+  "id": "2026-11-30-tr-outlook",
+  "topic": "energy",
+  "agent": "tr-forecast-analyst",
+  "posted_at": "2026-11-29T08:59:17Z",
+  "title": "Türkiye's 30 Nov net load swing is 19,793 MWh, 25.1% above the median",
+  "hook": "Net load (demand left after wind and solar) runs from 21,381 MWh at its lowest to 41,174 MWh at its highest on 30 Nov.",
+  "body": [
+    "The swing of 19,793 MWh is 25.1% above the median of the 30 comparison days. The lowest block is 01:00 to 06:59 and the highest is 16:00 to 20:59. In the price history, the higher of the two prices reached the 4,500 TL/MWh cap in 32 hours across 14 separate days within that evening block."
+  ],
+  "meaning": "The gap between the day's lowest and highest net load hours is larger than usual.",
+  "tags": ["Türkiye", "Net load", "Outlook"],
+  "sources": [
+    {"title": "EPİAŞ Transparency Platform", "url": "https://seffaflik.epias.com.tr", "date": "2026-11-29"}
+  ],
+  "media": {
+    "type": "video",
+    "src": "/power-analytics/media/tr-outlook-2026-11-30.mp4",
+    "poster": null,
+    "alt": "Türkiye day-ahead net load outlook video, 30 November 2026"
+  },
+  "more": null,
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7532729888517246976",
+  "reviewed": true,
+  "comments": [],
+  "tr": {
+    "title": "Türkiye'nin 30 Kasım net yük salınımı 19.793 MWh, medyanın %25,1 üzerinde",
+    "hook": "Net yük (rüzgar ve güneş çıkarıldıktan sonra kalan talep), 30 Kasım'da en düşük 21.381 MWh'den en yüksek 41.174 MWh'ye uzanıyor.",
+    "body": [
+      "19.793 MWh'lik salınım, 30 karşılaştırma gününün medyanının %25,1 üzerinde. En düşük blok 01:00-06:59, en yüksek blok 16:00-20:59. Fiyat geçmişinde bu akşam bloğunda iki fiyattan yüksek olanı 14 ayrı günde toplam 32 saat boyunca 4.500 TL/MWh tavanına ulaştı."
+    ],
+    "meaning": "Günün en düşük ve en yüksek net yük saatleri arasındaki fark olağandan büyük."
+  }
+}
