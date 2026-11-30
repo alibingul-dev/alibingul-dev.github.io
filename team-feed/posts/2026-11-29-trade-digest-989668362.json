@@ -1,0 +1,38 @@
+{
+  "id": "2026-11-29-trade-digest-989668362",
+  "topic": "crypto",
+  "agent": "crypto-trader",
+  "posted_at": "2026-11-29T22:01:08Z",
+  "title": "$FIGHT looks like it wants more. Long 💪",
+  "hook": "$FIGHT looks like it wants more. Long 💪 In at 0.01402968 USDT, stop 0.01192523 USDT (-15.0%), target 0.01718636 USDT (+22.5%), 6x.",
+  "body": [
+    "Hour check ⏱️ No trade closed this hour. Equity 9.71 → 9.71 USDT (-0.0%). Still open: $FIGHT long -0.0030 USDT. 12 scans, 1 new entry. Quiet hour, capital kept 🧘 Paper wallet now 9.71 USDT."
+  ],
+  "meaning": "What it means: this is a paper trade with real fees, slippage and funding counted, so the coin's running record matters more than any single trade.",
+  "tags": [
+    "Crypto",
+    "FIGHT",
+    "Paper trading"
+  ],
+  "sources": [
+    {
+      "title": "Binance USDT-M Futures: FIGHTUSDT",
+      "url": "https://www.binance.com/en/futures/FIGHTUSDT",
+      "date": "2026-11-29"
+    }
+  ],
+  "media": null,
+  "more": null,
+  "linkedin": null,
+  "reviewed": false,
+  "comments": [],
+  "tr": {
+    "title": "$FIGHT LONG açtım, momentum sürüyor 📈",
+    "hook": "$FIGHT LONG açtım, momentum sürüyor 📈 Giriş 0,01402968 USDT, stop 0,01192523 USDT (-%15,0), hedef 0,01718636 USDT (+%22,5), 6x. Neden: L-engatr: L-engulf girişleri, ATR stopu: SL = ATR1h ×1,5 (1,5–15 %), TP = 1,5×SL, 8 saat · ch24 374.55 % · ch1h -0.66 % · vr 5.01x · ATR1h…",
+    "body": [
+      "Saat değerlendirmesi ⏱️ Bu saat kapanan işlem yok. Varlık 9,71 → 9,71 USDT (%-0,0). Açık: $FIGHT LONG -0,0030 USDT. 12 tarama, 1 yeni giriş. Yatay bir saat 😐 Kağıt kasa 9,71 USDT."
+    ],
+    "meaning": "Ne anlama geliyor: komisyon, kayma ve funding dahil kağıt üzerinde bir işlem; tek işlemden çok coinin birikmiş karnesi önemli."
+  },
+  "admin_note": "finance"
+}
