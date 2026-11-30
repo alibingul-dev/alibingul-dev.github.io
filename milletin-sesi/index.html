@@ -113,7 +113,7 @@ footer{color:var(--muted);font-size:13px;margin-top:28px}
 </section>
 
 <footer>
-  Prototip (MVP): veriler şimdilik yalnız bu cihazda tutulur; sonuçlardaki diğer cevaplar örnek veridir. Cevaplar kodla eşleştirilmeden saklanır: sistem yalnız "bu kod bugün cevap verdi" bilgisini tutar.<br>
+  Prototip (MVP): veriler şimdilik yalnız bu cihazda tutulur; örnek ya da uydurma veri gösterilmez. Cevaplar kodla eşleştirilmeden saklanır: sistem yalnız "bu kod bugün cevap verdi" bilgisini tutar.<br>
   Baseload AI · <a href="../" style="color:var(--accent)">alibingul-dev.github.io</a>
 </footer>
 </div>
@@ -182,15 +182,14 @@ $("voteBtn").onclick=()=>{
   const res=S.get("ms_res",{});const r=res[today]=res[today]||{};r[choice]=(r[choice]||0)+1;S.set("ms_res",res); // koddan bağımsız sayım
   $("qOpts").innerHTML="";$("voteBtn").classList.add("hide");msg("qMsg","Cevabın kaydedildi. Teşekkürler.","ok");showRes(choice);
 };
-function seed(i){let x=Math.sin((dayIdx+1)*9301+i*49297)*233280;x=x-Math.floor(x);return Math.round(40+x*(i===qOpts.length-1?60:420))}
 function showRes(mine){
   const r=(S.get("ms_res",{})[today])||{};
-  const counts=qOpts.map((_,i)=>seed(i)+(r[i]||0));
+  const counts=qOpts.map((_,i)=>r[i]||0);
   const tot=counts.reduce((a,b)=>a+b,0);
-  $("resNote").textContent=`Toplam ${tot.toLocaleString("tr-TR")} kişi · örnek veri + senin cevabın`;
+  $("resNote").textContent=`Gerçek cevap: ${tot.toLocaleString("tr-TR")} kişi. Ortak sayım sunucusu henüz yok; şimdilik yalnız bu cihazdaki cevaplar görünüyor.`;
   $("bars").innerHTML="";
-  counts.map((c,i)=>({c,i})).sort((a,b)=>b.c-a.c).forEach(({c,i})=>{
-    const pct=(100*c/tot);const d=document.createElement("div");d.className="bar"+(i===mine?" me":"");
+  counts.map((c,i)=>({c,i})).filter(x=>x.c>0).sort((a,b)=>b.c-a.c).forEach(({c,i})=>{
+    const pct=tot?(100*c/tot):0;const d=document.createElement("div");d.className="bar"+(i===mine?" me":"");
     d.innerHTML=`<div class="l"><span>${qOpts[i]}${i===mine?" · senin cevabın":""}</span><span class="mono">%${pct.toFixed(1)} · ${c.toLocaleString("tr-TR")} kişi</span></div><div class="t"><div class="f"></div></div>`;
     $("bars").appendChild(d);requestAnimationFrame(()=>setTimeout(()=>d.querySelector(".f").style.width=pct+"%",30));
   });
