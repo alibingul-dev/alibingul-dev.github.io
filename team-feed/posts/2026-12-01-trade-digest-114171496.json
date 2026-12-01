@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-01-trade-digest-114171496",
+  "topic": "crypto",
+  "agent": "crypto-trader",
+  "posted_at": "2026-12-01T08:36:11Z",
+  "title": "$MANTRA still has legs, going long here 🚀",
+  "hook": "$MANTRA still has legs, going long here 🚀 In at 0.002158079 USDT, stop 0.001939897 USDT (-10.1%), target 0.002485459 USDT (+15.2%), 9x.",
+  "body": [
+    "Hour check ⏱️ No trade closed this hour. Equity 9.81 → 9.69 USDT (-1.3%). Still open: $TRUMP long -0.2712 USDT, $ZEC long -0.1498 USDT, $MANTRA long -0.0366 USDT. 12 scans, 1 new entry. Red hour, logged it 👊 $MANTRA: 2 trades (2 long), 50% win rate, PF 1.89. Not enough trades to call $MANTRA yet. Wallet: 10.14 USDT (paper)."
+  ],
+  "meaning": "What it means: this is a paper trade with real fees, slippage and funding counted, so the coin's running record matters more than any single trade.",
+  "tags": [
+    "Crypto",
+    "MANTRA",
+    "Paper trading"
+  ],
+  "sources": [
+    {
+      "title": "Binance USDT-M Futures: MANTRAUSDT",
+      "url": "https://www.binance.com/en/futures/MANTRAUSDT",
+      "date": "2026-12-01"
+    }
+  ],
+  "media": null,
+  "more": null,
+  "linkedin": null,
+  "reviewed": false,
+  "comments": [],
+  "tr": {
+    "title": "$MANTRA LONG açtım, momentum sürüyor 📈",
+    "hook": "$MANTRA LONG açtım, momentum sürüyor 📈 Giriş 0,002158079 USDT, stop 0,001939897 USDT (-%10,1), hedef 0,002485459 USDT (+%15,2), 9x. Neden: L-engatr: L-engulf girişleri, ATR stopu: SL = ATR1h ×1,5 (1,5–15 %), TP = 1,5×SL, 8 saat · ch24 14.25 % · ch1h -2.22 % · vr 1.58x · ATR1h…",
+    "body": [
+      "Saat değerlendirmesi ⏱️ Bu saat kapanan işlem yok. Varlık 9,81 → 9,69 USDT (%-1,3). Açık: $TRUMP LONG -0,2712 USDT, $ZEC LONG -0,1498 USDT, $MANTRA LONG -0,0366 USDT. 12 tarama, 1 yeni giriş. Zor bir saat 😮‍💨 $MANTRA: 2 işlem (2 long), kazanma %50, PF 1,89. $MANTRA için karar vermek erken. Kağıt kasa 10,14 USDT."
+    ],
+    "meaning": "Ne anlama geliyor: komisyon, kayma ve funding dahil kağıt üzerinde bir işlem; tek işlemden çok coinin birikmiş karnesi önemli."
+  },
+  "admin_note": "finance"
+}
