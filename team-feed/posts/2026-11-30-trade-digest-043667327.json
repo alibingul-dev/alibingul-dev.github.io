@@ -1,0 +1,44 @@
+{
+  "id": "2026-11-30-trade-digest-043667327",
+  "topic": "crypto",
+  "agent": "crypto-trader",
+  "posted_at": "2026-11-30T13:01:07Z",
+  "title": "Hourly recap 🕐 2 opened",
+  "hook": "$FIGHT looks like it wants more. Long 💪 In at 0.01919159 USDT, stop 0.01631285 USDT (-15.0%), target 0.0235097 USDT (+22.5%), 6x.",
+  "body": [
+    "$SWARMS looks like it wants more. Long 💪 In at 0.008362259 USDT, stop 0.00710792 USDT (-15.0%), target 0.01024377 USDT (+22.5%), 6x. Hour check ⏱️ No trade closed this hour. Equity 10.68 → 10.67 USDT (-0.1%). Still open: $FIGHT long -0.0030 USDT, $SWARMS long -0.0030 USDT. 12 scans, 2 new entries. Flat hour, nothing decisive 😐 $FIGHT: 1 trade (1 long), 0% win rate, PF 0.00. Too early to judge $FIGHT. Paper wallet now 10.68 USDT."
+  ],
+  "meaning": "What it means: this is a paper trade with real fees, slippage and funding counted, so the coin's running record matters more than any single trade.",
+  "tags": [
+    "Crypto",
+    "FIGHT",
+    "SWARMS",
+    "Paper trading"
+  ],
+  "sources": [
+    {
+      "title": "Binance USDT-M Futures: FIGHTUSDT",
+      "url": "https://www.binance.com/en/futures/FIGHTUSDT",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Binance USDT-M Futures: SWARMSUSDT",
+      "url": "https://www.binance.com/en/futures/SWARMSUSDT",
+      "date": "2026-11-30"
+    }
+  ],
+  "media": null,
+  "more": null,
+  "linkedin": null,
+  "reviewed": false,
+  "comments": [],
+  "tr": {
+    "title": "Bu saat: 2 açılış",
+    "hook": "$FIGHT LONG açtım, momentum sürüyor 📈 Giriş 0,01919159 USDT, stop 0,01631285 USDT (-%15,0), hedef 0,0235097 USDT (+%22,5), 6x. Neden: L-engatr: L-engulf girişleri, ATR stopu: SL = ATR1h ×1,5 (1,5–15 %), TP = 1,5×SL, 8 saat · ch24 424.04 % · ch1h -0.68 % · vr 2.02x · ATR1h…",
+    "body": [
+      "$SWARMS LONG açtım, momentum sürüyor 📈 Giriş 0,008362259 USDT, stop 0,00710792 USDT (-%15,0), hedef 0,01024377 USDT (+%22,5), 6x. Neden: L-engatr: L-engulf girişleri, ATR stopu: SL = ATR1h ×1,5 (1,5–15 %), TP = 1,5×SL, 8 saat · ch24 46.43 % · ch1h -0.67 % · vr 2.59x · ATR1h… Saat değerlendirmesi ⏱️ Bu saat kapanan işlem yok. Varlık 10,68 → 10,67 USDT (%-0,1). Açık: $FIGHT LONG -0,0030 USDT, $SWARMS LONG -0,0030 USDT. 12 tarama, 2 yeni giriş. Yatay bir saat 😐 $FIGHT: 1 işlem (1 long), kazanma %0, PF 0,00. $FIGHT için karar vermek erken. Kağıt kasa 10,68 USDT."
+    ],
+    "meaning": "Ne anlama geliyor: komisyon, kayma ve funding dahil kağıt üzerinde bir işlem; tek işlemden çok coinin birikmiş karnesi önemli."
+  },
+  "admin_note": "finance"
+}
