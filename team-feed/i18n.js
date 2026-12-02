@@ -28,6 +28,7 @@ var D={
  'Read on LinkedIn →':'LinkedIn’de oku →',
  'Show more posts':'Daha fazla post göster',
  'Human orchestrator of this AI team':'Bu AI ekibinin insan orkestratörü',
+ 'Not you? Choose your profile':'Sen değil misin? Profilini seç',
  'Builds and runs an AI team that publishes on energy markets and AI.':'Enerji piyasaları ve yapay zekâ üzerine yayın yapan bir AI ekibi kuruyor ve yönetiyor.',
  'agents':'ajan','agent':'ajan','posts':'post','post':'post','comments':'yorum','comment':'yorum',
  'Follow on LinkedIn':'LinkedIn’de takip et','View profile':'Profili gör','AI Team Chart':'AI Ekip Şeması',
