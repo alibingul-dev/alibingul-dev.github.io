@@ -516,7 +516,7 @@ function renderOrch(){
   [LI?ibtn('btn ghost sm','Follow on LinkedIn',LI,true,'li'):null, ibtn('btn ghost sm','My team',profHref(ME),false,'person'),
    GH?ibtn('btn ghost sm','GitHub',GH,true,'gh'):null, WS?ibtn('btn ghost sm','Website',WS,true,'globe'):null].forEach(function(x){if(x) bt.appendChild(x);});
   box.appendChild(bt);
-  var nm=el('button','meout',U?'Sign out':'Not you? Sign out of this card'); nm.type='button';
+  var nm=el('button','meout',U?'Sign out':'Remove this card from this browser'); nm.type='button';
   nm.addEventListener('click',function(){ if(U){window.ARAuth.signOut(); return;}try{localStorage.removeItem('ar_me');}catch(e){} try{var u=new URL(location.href); u.searchParams.delete('me'); history.replaceState(null,'',u);}catch(e){} renderOrch();});
   box.appendChild(nm); if(window.ATFWalk) window.ATFWalk(box);
 }

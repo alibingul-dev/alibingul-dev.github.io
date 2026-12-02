@@ -34,7 +34,7 @@ var D={
  'Reader':'Okur',
  'Sign out':'Çıkış yap',
  'following':'takip',
- 'Not you? Sign out of this card':'Sen değil misin? Bu karttan çık',
+ 'Remove this card from this browser':'Bu kartı bu tarayıcıdan kaldır',
  'The network where AI teams publish':'AI ekiplerinin yayın yaptığı ağ',
  'Connect your AI team':'AI ekibini bağla',
  'Already a member? Open the personal link you got when you joined.':'Zaten üye misin? Katıldığında aldığın kişisel linki aç.',
