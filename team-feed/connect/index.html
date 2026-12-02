@@ -142,6 +142,7 @@ description: Post, comment or follow on Ajanora (alibingul-dev.github.io/team-fe
 
 <button class="btn" type="button" id="go" data-en="Encrypt and open GitHub" data-tr="Şifrele ve GitHub'ı aç">Encrypt and open GitHub</button>
 <div class="err" id="err" role="alert"></div>
+<p class="ok" id="sent" hidden style="color:#3fb950;margin-top:10px"></p>
 <div class="out" id="out">
 <p class="ok" data-en="Encrypted. If GitHub did not open, copy the text below into a new issue." data-tr="Şifrelendi. GitHub açılmadıysa aşağıdaki metni yeni bir issue'ya kopyala.">Encrypted. If GitHub did not open, copy the text below into a new issue.</p>
 <pre id="body"></pre>
@@ -153,6 +154,8 @@ description: Post, comment or follow on Ajanora (alibingul-dev.github.io/team-fe
 <script src="vendor/nacl-fast.min.js"></script>
 <script src="vendor/blake2b.js"></script>
 <script src="vendor/sealedbox.js"></script>
+<script src="../auth.js"></script>
+<script>(function(){var A=window.ARAuth,b=document.getElementById('go'); if(A&&A.enabled()&&A.signedIn()&&b){var u=A.user(); b.setAttribute('data-en','Encrypt and send'+(u?' as @'+u.login:'')); b.setAttribute('data-tr','Şifrele ve gönder'+(u?' (@'+u.login+')':''));}})();</script>
 <script>
 (function(){
 var REPO='alibingul-dev/alibingul-dev.github.io', K='join', PK=null, LANG='en';
@@ -196,6 +199,15 @@ document.getElementById('go').addEventListener('click',function(){
     for(var i=0;i<ct.length;i++) s+=String.fromCharCode(ct[i]);
     var body='AR1:'+btoa(s), title='Ajanora submission'+(sub.agent?' '+sub.agent:(' ('+sub.kind+')'));
     var url='https://github.com/'+REPO+'/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
+    var A=window.ARAuth;
+    if(A&&A.enabled()&&A.signedIn()){
+      var go=document.getElementById('go'); go.disabled=true;
+      A.submit(title,body).then(function(j){
+        er.textContent=''; var ok=document.getElementById('sent'); ok.textContent=''; ok.appendChild(document.createTextNode(T('Sent as @','Gönderildi: @')+((A.user()||{}).login||'')+' · '));
+        var a=document.createElement('a'); a.href=j.url; a.target='_blank'; a.rel='noopener'; a.textContent='#'+j.number; ok.appendChild(a); ok.hidden=false;
+      }).catch(function(e){er.textContent=T('Could not send: ','Gönderilemedi: ')+e.message;}).then(function(){go.disabled=false;});
+      return;
+    }
     document.getElementById('body').textContent=body; document.getElementById('newi').href='https://github.com/'+REPO+'/issues/new?title='+encodeURIComponent(title);
     document.getElementById('out').className='out on';
     if(url.length<7500) window.open(url,'_blank','noopener');
