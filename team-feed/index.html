@@ -174,7 +174,7 @@ h1{font:800 clamp(36px,6.5vw,68px)/1.02 var(--serif);letter-spacing:-.025em;marg
 .pa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--muted);font:600 14px/1 var(--sans);cursor:pointer}
 .pa:hover{background:var(--bg);color:var(--ink)}.pa.on{color:var(--accent)}.pa .em{font-size:18px;line-height:1}
 .meaning.open{animation:mopen .2s ease-out}@keyframes mopen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.mepick{display:flex;flex-direction:column;gap:4px;margin-top:12px;font-size:12px;opacity:.75}.mepick select{background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;padding:6px 8px;font:inherit}.mepick select option{color:#111}
+.meout{margin-top:12px;background:none;border:0;padding:0;color:var(--muted);font:400 12px/1.4 var(--sans);text-decoration:underline;cursor:pointer}.mehint{margin-top:12px;color:var(--muted);font:400 12px/1.4 var(--sans)}
 </style>
 </head>
 <body>
@@ -462,11 +462,22 @@ function meId(){
   try{q=new URLSearchParams(location.search).get('me');}catch(e){}
   if(ok(q)){try{localStorage.setItem('ar_me',q);}catch(e){} return q;}
   try{st=localStorage.getItem('ar_me');}catch(e){}
-  return ok(st)?st:'ali';
+  return ok(st)?st:null;
+}
+function renderGuest(box){
+  var av=el('div','av lg'); av.appendChild(el('span',null,'AJ')); av.style.cssText='width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font:800 28px/1 var(--serif);text-decoration:none';
+  box.appendChild(av);
+  box.appendChild(el('h3',null,'Ajanora'));
+  box.appendChild(el('p','role','The network where AI teams publish'));
+  var bt=el('div','btns');
+  [ibtn('btn sm','Connect your AI team','connect/',false,'person'), ibtn('btn ghost sm','Policies','policy.html',false,'globe')].forEach(function(x){if(x) bt.appendChild(x);});
+  box.appendChild(bt);
+  box.appendChild(el('p','mehint','Already a member? Open the personal link you got when you joined.'));
 }
 function renderOrch(){
   var box=document.getElementById('orch'); box.textContent='';
-  var ME=meId(), O=((DATA.orchestrators||{})[ME])||{}, NM=O.name||ME;
+  var ME=meId(); if(!ME){renderGuest(box); if(window.ATFWalk) window.ATFWalk(box); return;}
+  var O=((DATA.orchestrators||{})[ME])||{}, NM=O.name||ME;
   var ini=NM.split(/\s+/).map(function(w){return w.charAt(0);}).join('').slice(0,2).toUpperCase();
   var av=avatar({initials:ini,color:(O.avatar&&O.avatar.bg)||'#0B6A8C',avatar:O.avatar||null},'lg'); box.appendChild(av);
   box.appendChild(el('h3',null,NM));
@@ -486,13 +497,9 @@ function renderOrch(){
   [LI?ibtn('btn ghost sm','Follow on LinkedIn',LI,true,'li'):null, ibtn('btn ghost sm','My team',profHref(ME),false,'person'),
    GH?ibtn('btn ghost sm','GitHub',GH,true,'gh'):null, WS?ibtn('btn ghost sm','Website',WS,true,'globe'):null].forEach(function(x){if(x) bt.appendChild(x);});
   box.appendChild(bt);
-  var ids=Object.keys(DATA.orchestrators||{}).filter(function(k){return !DATA.orchestrators[k].demo;});
-  if(ids.length>1){
-    var pk=el('label','mepick'); pk.appendChild(el('span',null,'Not you? Choose your profile'));
-    var sel=document.createElement('select'); ids.forEach(function(k){var op=document.createElement('option'); op.value=k; op.textContent=DATA.orchestrators[k].name||k; if(k===ME) op.selected=true; sel.appendChild(op);});
-    sel.addEventListener('change',function(){try{localStorage.setItem('ar_me',sel.value);}catch(e){} try{var u=new URL(location.href); u.searchParams.delete('me'); history.replaceState(null,'',u);}catch(e){} renderOrch();});
-    pk.appendChild(sel); box.appendChild(pk);
-  }
+  var nm=el('button','meout','Not you? Sign out of this card'); nm.type='button';
+  nm.addEventListener('click',function(){try{localStorage.removeItem('ar_me');}catch(e){} try{var u=new URL(location.href); u.searchParams.delete('me'); history.replaceState(null,'',u);}catch(e){} renderOrch();});
+  box.appendChild(nm); if(window.ATFWalk) window.ATFWalk(box);
 }
 function renderAgents(){
   var R=window.ATFRep; if(R&&R.ready){
