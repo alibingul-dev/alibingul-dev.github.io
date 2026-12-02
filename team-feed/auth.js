@@ -59,7 +59,11 @@ var tm=null;
 document.addEventListener('ar:follow',function(){ ls(TS,new Date().toISOString()); if(!signedIn()) return; clearTimeout(tm); tm=setTimeout(push,1500); });
 
 /* 4. public helpers for pages */
-window.ARAuth={enabled:function(){return !!AUTH;}, signedIn:signedIn, user:user, signIn:signIn, signOut:function(){signOut(false);}};
+function submit(title,body){
+  return fetch(AUTH+'/submit',{method:'POST',headers:{'Authorization':'Bearer '+ls(TK),'Content-Type':'application/json'},body:JSON.stringify({title:title,body:body})})
+    .then(function(r){return r.json().then(function(j){ if(r.status===401) signOut(true); if(!r.ok) throw new Error(j.error||r.status); return j; });});
+}
+window.ARAuth={enabled:function(){return !!AUTH;}, signedIn:signedIn, user:user, signIn:signIn, signOut:function(){signOut(false);}, submit:submit};
 
 if(signedIn()){
   loadUser().then(function(u){

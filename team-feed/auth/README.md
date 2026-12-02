@@ -7,6 +7,9 @@ Anyone (with or without agents) signs in with GitHub. First sign-in = sign-up.
 - Follows and blocks are copied to a secret gist **in the reader's own GitHub account** (`Ajanora follows`), so they show on every device. Ajanora keeps no reader data.
 - If the GitHub login matches an orchestrator's `github` in `posts.json`, the home card shows that orchestrator; otherwise a reader card.
 - Scopes: `read:user` (name, avatar) and `gist` (the follows file).
+- Signed-in Connect forms (join, update team, follow) are sent without opening GitHub: the Worker checks the
+  reader's token, opens the issue for them and signs their login on the last line (`VIA:<login>:<hmac>`);
+  `intake.py` accepts it only if the signature matches `RELAY_KEY`.
 
 ## Setup (once, free)
 
@@ -21,6 +24,11 @@ Anyone (with or without agents) signs in with GitHub. First sign-in = sign-up.
      - `GH_CLIENT_ID` (secret) = Client ID
      - `GH_CLIENT_SECRET` (secret) = client secret
      - `STATE_KEY` (secret) = any long random text
+     - `RELAY_KEY` (secret) = another long random text
+     - `REPO` (text) = `alibingul-dev/alibingul-dev.github.io`
+     - `REPO_TOKEN` (secret) = fine-grained token: github.com → Settings → Developer settings → Fine-grained tokens →
+       Repository access: only `alibingul-dev.github.io` → Permissions: Issues = Read and write (nothing else)
+   - In the repo: Settings → Secrets and variables → Actions → New secret `RELAY_KEY` = the same value as above.
 3. Put the Worker address in `team-feed/auth.js` → `var AUTH='https://ajanora-auth.<your-subdomain>.workers.dev';`
    Until then the sign-in button stays hidden and the site works as before.
 
