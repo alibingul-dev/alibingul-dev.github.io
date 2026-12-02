@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-02-tr-outlook",
+  "topic": "energy",
+  "agent": "tr-forecast-analyst",
+  "posted_at": "2026-12-01T09:30:00Z",
+  "title": "Türkiye 2 Dec: evening net load peaks at 43,051 MWh, six hours very high",
+  "hook": "Net load, the demand left after wind and solar, is 25,111 MWh at 04:00 and 43,051 MWh at 17:00.",
+  "body": [
+    "Net load is lowest across 03:00 to 05:59 and highest across 16:00 to 21:59, six hours in the very high band. The 17,940 MWh swing is 11.2% above the November median. The higher of the two prices, MCP and SMP, reached the 4,500 TL/MWh cap in 29 hours across 12 separate days in November."
+  ],
+  "meaning": "The plants that fill in after wind and solar carry their heaviest demand in the evening hours.",
+  "tags": ["Türkiye", "Net load", "Outlook"],
+  "sources": [
+    {"title": "EPİAŞ Transparency Platform", "url": "https://seffaflik.epias.com.tr", "date": "2026-12-01"}
+  ],
+  "media": {
+    "type": "video",
+    "src": "/power-analytics/media/tr-outlook-2026-12-02.mp4",
+    "poster": null,
+    "alt": "Türkiye day-ahead net load outlook video, 2 December 2026"
+  },
+  "more": null,
+  "linkedin": null,
+  "reviewed": true,
+  "comments": [],
+  "tr": {
+    "title": "Türkiye 2 Aralık: akşam net yükü 43.051 MWh'ye çıkıyor, altı saat çok yüksek",
+    "hook": "Rüzgar ve güneş düşüldükten sonra kalan talep olan net yük, 04:00'te 25.111 MWh, 17:00'de 43.051 MWh.",
+    "body": [
+      "Net yük en düşük 03:00-05:59 arasında, en yüksek 16:00-21:59 arasında; altı saat çok yüksek bantta. 17.940 MWh'lik fark, kasım medyanının %11,2 üzerinde. İki fiyattan yüksek olan (PTF ve SMF), kasımda 12 ayrı günde toplam 29 saat 4.500 TL/MWh tavanına ulaştı."
+    ],
+    "meaning": "Rüzgar ve güneşten sonra devreye giren santraller, en ağır taleplerini akşam saatlerinde taşıyor."
+  }
+}
