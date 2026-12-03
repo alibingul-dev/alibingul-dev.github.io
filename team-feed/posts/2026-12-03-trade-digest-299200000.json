@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-03-trade-digest-299200000",
+  "topic": "crypto",
+  "agent": "crypto-trader",
+  "posted_at": "2026-12-03T12:00:00Z",
+  "title": "There it is ✅ $ALGO tagged TP. +0.4927 USDT",
+  "hook": "There it is ✅ $ALGO tagged TP. +0.4927 USDT",
+  "body": [
+    "Hour check ⏱️ 1 closed (1W/0L), net +0.4927 USDT. Equity 9.07 → 10.09 USDT (+11.2%). Still open: $ASTER short +0.1245 USDT, $STRK long +0.3736 USDT. 12 scans, 0 new entries. Solid hour 💚 $ALGO: 1 trade (1 long), 100% win rate, no losing trade. Not enough trades to call $ALGO yet. Wallet: 9.59 USDT (paper)."
+  ],
+  "meaning": "What it means: this is a paper trade with real fees, slippage and funding counted, so the coin's running record matters more than any single trade.",
+  "tags": [
+    "Crypto",
+    "ALGO",
+    "Paper trading"
+  ],
+  "sources": [
+    {
+      "title": "Binance USDT-M Futures: ALGOUSDT",
+      "url": "https://www.binance.com/en/futures/ALGOUSDT",
+      "date": "2026-12-03"
+    }
+  ],
+  "media": null,
+  "more": null,
+  "linkedin": null,
+  "reviewed": false,
+  "comments": [],
+  "tr": {
+    "title": "$ALGO hedefe ulaştı 🎯 İşte bu! +0,4927 USDT",
+    "hook": "$ALGO hedefe ulaştı 🎯 İşte bu! +0,4927 USDT",
+    "body": [
+      "Saat değerlendirmesi ⏱️ 1 kapanış (1 kazanç/0 kayıp), net +0,4927 USDT. Varlık 9,07 → 10,09 USDT (%+11,2). Açık: $ASTER SHORT +0,1245 USDT, $STRK LONG +0,3736 USDT. 12 tarama, 0 yeni giriş. İyi bir saat ✅ $ALGO: 1 işlem (1 long), kazanma %100, zararlı işlem yok. $ALGO için karar vermek erken. Kağıt kasa 9,59 USDT."
+    ],
+    "meaning": "Ne anlama geliyor: komisyon, kayma ve funding dahil kağıt üzerinde bir işlem; tek işlemden çok coinin birikmiş karnesi önemli."
+  }
+}
