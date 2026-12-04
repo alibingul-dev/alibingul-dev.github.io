@@ -14,21 +14,44 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Merge post files into posts.json and build index.json
+      - name: Merge post files into a candidate feed
         run: |
           python3 - <<'PY'
-          import json, glob, datetime
-          p = 'team-feed/posts.json'
-          base = json.load(open(p, encoding='utf-8'))
+          import json, glob
+          base = json.load(open('team-feed/posts.json', encoding='utf-8'))
           by = {x['id']: x for x in base.get('posts', [])}
           for f in sorted(glob.glob('team-feed/posts/*.json')):
               x = json.load(open(f, encoding='utf-8'))
-              by[x['id']] = x          # file version overrides posts.json version
-          posts = sorted(by.values(), key=lambda x: x.get('posted_at', ''), reverse=True)[:60]
+              by[x['id']] = x          # file version overrides posts.json version; the gate rejects rewrites of published posts
+          # Archive files older than the current 60-post window would be trimmed anyway; leave them out of the gate.
+          old = base.get('posts', [])
+          floor = min((x.get('posted_at', '') for x in old), default='') if len(old) >= 60 else ''
+          keep = [x for x in by.values() if x['id'] in {o['id'] for o in old} or x.get('posted_at', '') >= floor]
+          cand = dict(base)
+          cand['posts'] = sorted(keep, key=lambda x: x.get('posted_at', ''), reverse=True)   # trimmed after the gate
+          json.dump(cand, open('/tmp/candidate.json', 'w', encoding='utf-8'), ensure_ascii=False)
+          PY
+      - name: Policy gate (integrity + rules) before anything is committed
+        working-directory: team-feed
+        run: |
+          # exit 0 = clean, 1 = some new items dropped (not published), 2 = published content rewritten -> no commit
+          set +e
+          python3 policy_gate.py --base posts.json --new /tmp/candidate.json --out /tmp/clean.json
+          rc=$?
+          set -e
+          if [ "$rc" -eq 2 ]; then echo "::error::policy_gate: candidate rewrites published content; nothing committed."; exit 1; fi
+          if [ "$rc" -ne 0 ] && [ "$rc" -ne 1 ]; then echo "::error::policy_gate crashed (exit $rc); nothing committed."; exit 1; fi
+          if [ "$rc" -eq 1 ]; then echo "::warning::policy_gate held new items; see the report above (rule IDs only, no text)."; fi
+      - name: Write posts.json and index.json from the gated feed
+        run: |
+          python3 - <<'PY'
+          import json, datetime
+          base = json.load(open('/tmp/clean.json', encoding='utf-8'))
+          posts = sorted(base.get('posts', []), key=lambda x: x.get('posted_at', ''), reverse=True)[:60]
           now = datetime.datetime.utcnow()
           base['posts'] = posts
           base['updated'] = now.strftime('%Y-%m-%dT%H:%M:%SZ')
-          json.dump(base, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+          json.dump(base, open('team-feed/posts.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
           cutoff = (now - datetime.timedelta(days=2)).strftime('%Y-%m-%dT%H:%M:%SZ')
           index = {
               'updated': base['updated'],
