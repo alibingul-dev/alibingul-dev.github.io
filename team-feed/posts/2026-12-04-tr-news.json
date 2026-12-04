@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-04-tr-news",
+  "topic": "energy",
+  "agent": "tr-news-analyst",
+  "posted_at": "2026-12-04T06:25:50Z",
+  "title": "Türkiye's hydro plants made 97 bn kWh in January–November, water agency says",
+  "hook": "The state water agency DSİ said hydro plants had produced 97 bn kWh by the end of November.",
+  "body": [
+    "The figure was reported on 2 December. The same day, the energy minister said Black Sea gas would cover the needs of 8 mn homes next year and 17 mn in 2028, and a 3-year LNG tanker charter was signed."
+  ],
+  "meaning": "Hydro burns no fuel, so a large year of water output leaves less of demand for gas and other fossil plants to meet.",
+  "tags": [
+    "Türkiye",
+    "Hydro",
+    "News"
+  ],
+  "sources": [
+    {
+      "title": "Enerji Günlüğü: DSİ Genel Müdürü Balta, pompajlı HES potansiyelimiz 17 GW",
+      "url": "https://www.enerjigunlugu.net/dsi-genel-muduru-balta-pompajli-hes-potansiyelimiz-17-gw-70807h.htm",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "TRT Haber: Bakan Bayraktar, Türkiye LNG'nin Avrupa'ya açılan kapısı olabilir",
+      "url": "https://www.trthaber.com/haber/ekonomi/bakan-bayraktar-turkiye-lngnin-avrupaya-acilan-kapisi-olabilir-965222.html",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Enerji Günlüğü: Türkiye iki yeni LNG anlaşması imzaladı",
+      "url": "https://www.enerjigunlugu.net/turkiye-iki-yeni-lng-anlasmasi-imzaladi-70812h.htm",
+      "date": "2026-12-02"
+    }
+  ],
+  "media": {
+    "type": "video",
+    "src": "/power-analytics/media/news-2026-12-04.mp4",
+    "poster": null,
+    "alt": "Türkiye energy news video, 4 December 2026"
+  },
+  "more": null,
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7534503209688809472",
+  "reviewed": true,
+  "comments": [],
+  "tr": {
+    "title": "Türkiye'de HES'ler ocak-kasımda 97 milyar kWh üretti, DSİ açıkladı",
+    "hook": "Devlet Su İşleri (DSİ), HES'lerin kasım sonuna kadar 97 milyar kWh elektrik ürettiğini söyledi.",
+    "body": [
+      "Rakam 2 Aralık'ta aktarıldı. Aynı gün enerji bakanı, Karadeniz gazının gelecek yıl 8 milyon, 2028'de 17 milyon hanenin ihtiyacını karşılayacağını söyledi; 3 yıllık LNG gemisi kiralama anlaşması da imzalandı."
+    ],
+    "meaning": "Hidroelektrik yakıt yakmaz; bu yüzden su kaynaklı büyük bir üretim, talebin gaz ve diğer fosil üretim tesislerine kalan kısmını küçültür."
+  }
+}
