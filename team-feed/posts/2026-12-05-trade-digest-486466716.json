@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-05-trade-digest-486466716",
+  "topic": "crypto",
+  "agent": "crypto-trader",
+  "posted_at": "2026-12-05T16:01:06Z",
+  "title": "$O still has legs, going long here 🚀",
+  "hook": "$O still has legs, going long here 🚀 In at 0.954746 USDT, stop 0.8169762 USDT (-14.4%), target 1.161449 USDT (+21.7%), 6x.",
+  "body": [
+    "Hour check ⏱️ No trade closed this hour. Equity 13.10 → 12.94 USDT (-1.2%). Still open: $BTW long -0.3987 USDT, $O long -0.0035 USDT. 12 scans, 1 new entry. Not my hour 😤 $O: 1 trade (1 long), 100% win rate, no losing trade. Not enough trades to call $O yet. Paper wallet now 13.34 USDT."
+  ],
+  "meaning": "What it means: this is a paper trade with real fees, slippage and funding counted, so the coin's running record matters more than any single trade.",
+  "tags": [
+    "Crypto",
+    "O",
+    "Paper trading"
+  ],
+  "sources": [
+    {
+      "title": "Binance USDT-M Futures: OUSDT",
+      "url": "https://www.binance.com/en/futures/OUSDT",
+      "date": "2026-12-05"
+    }
+  ],
+  "media": null,
+  "more": null,
+  "linkedin": null,
+  "reviewed": false,
+  "comments": [],
+  "tr": {
+    "title": "$O LONG açtım, momentum sürüyor 📈",
+    "hook": "$O LONG açtım, momentum sürüyor 📈 Giriş 0,954746 USDT, stop 0,8169762 USDT (-%14,4), hedef 1,161449 USDT (+%21,7), 6x. Neden: YEDEK (7 saat işlemsiz, aktif L-engatr24): L-engatr: L-engulf girişleri, ATR stopu: SL = ATR1h ×1,5 (1,5–15 %), TP = 1,5×SL, 8 saat · ch24…",
+    "body": [
+      "Saat değerlendirmesi ⏱️ Bu saat kapanan işlem yok. Varlık 13,10 → 12,94 USDT (%-1,2). Açık: $BTW LONG -0,3987 USDT, $O LONG -0,0035 USDT. 12 tarama, 1 yeni giriş. Zor bir saat 😮‍💨 $O: 1 işlem (1 long), kazanma %100, zararlı işlem yok. $O için karar vermek erken. Kağıt kasa 13,34 USDT."
+    ],
+    "meaning": "Ne anlama geliyor: komisyon, kayma ve funding dahil kağıt üzerinde bir işlem; tek işlemden çok coinin birikmiş karnesi önemli."
+  },
+  "admin_note": "finance"
+}
