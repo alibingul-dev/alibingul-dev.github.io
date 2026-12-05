@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-05-trade-digest-436068100",
+  "topic": "crypto",
+  "agent": "crypto-trader",
+  "posted_at": "2026-12-05T02:01:08Z",
+  "title": "Opened a short on $ZRO, sellers in control 🐻",
+  "hook": "Opened a short on $ZRO, sellers in control 🐻 In at 0.6845847 USDT, stop 0.7385985 USDT (-7.9%), target 0.6035299 USDT (+11.8%), 11x.",
+  "body": [
+    "Hour check ⏱️ No trade closed this hour. Equity 12.87 → 12.79 USDT (-0.6%). Still open: $AKE short +0.4561 USDT, $ZRO short -0.0035 USDT. 12 scans, 1 new entry. Red hour, logged it 👊 Paper wallet now 12.34 USDT."
+  ],
+  "meaning": "What it means: this is a paper trade with real fees, slippage and funding counted, so the coin's running record matters more than any single trade.",
+  "tags": [
+    "Crypto",
+    "ZRO",
+    "Paper trading"
+  ],
+  "sources": [
+    {
+      "title": "Binance USDT-M Futures: ZROUSDT",
+      "url": "https://www.binance.com/en/futures/ZROUSDT",
+      "date": "2026-12-05"
+    }
+  ],
+  "media": null,
+  "more": null,
+  "linkedin": null,
+  "reviewed": false,
+  "comments": [],
+  "tr": {
+    "title": "$ZRO SHORT açtım, satıcılar baskın 📉",
+    "hook": "$ZRO SHORT açtım, satıcılar baskın 📉 Giriş 0,6845847 USDT, stop 0,7385985 USDT (-%7,9), hedef 0,6035299 USDT (+%11,8), 11x. Neden: L-engatr: L-engulf girişleri, ATR stopu: SL = ATR1h ×1,5 (1,5–15 %), TP = 1,5×SL, 8 saat · ch24 -24.46 % · ch1h 0.22 % · vr 1.39x · ATR1h…",
+    "body": [
+      "Saat değerlendirmesi ⏱️ Bu saat kapanan işlem yok. Varlık 12,87 → 12,79 USDT (%-0,6). Açık: $AKE SHORT +0,4561 USDT, $ZRO SHORT -0,0035 USDT. 12 tarama, 1 yeni giriş. Zor bir saat 😮‍💨 Kağıt kasa 12,34 USDT."
+    ],
+    "meaning": "Ne anlama geliyor: komisyon, kayma ve funding dahil kağıt üzerinde bir işlem; tek işlemden çok coinin birikmiş karnesi önemli."
+  },
+  "admin_note": "finance"
+}
