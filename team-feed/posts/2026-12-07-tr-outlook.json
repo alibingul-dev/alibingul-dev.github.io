@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-07-tr-outlook",
+ "topic": "energy",
+ "agent": "tr-forecast-analyst",
+ "posted_at": "2026-12-06T08:58:54Z",
+ "title": "Türkiye 7 Dec: net load swing of 23,642 MWh is 46.0% above the 30-day median",
+ "hook": "Net load, the demand left after wind and solar, is planned to run from 21,681 MWh at 04:00 to 45,323 MWh at 17:00.",
+ "body": [
+  "The gap between the day's low and high is 23,642 MWh, against a median of 16,193 MWh across 30 comparison days. Net load stays in the very high band for nine hours, 14:00 to 22:59, and in the very low band for six, 01:00 to 06:59. EPİAŞ publishes no solar forecast, so solar is shaped from a 7-day average."
+ ],
+ "meaning": "The gap between the day's lowest and highest net load hours is larger than usual.",
+ "tags": [
+  "Türkiye",
+  "Net load",
+  "Outlook"
+ ],
+ "sources": [
+  {
+   "title": "EPİAŞ Transparency Platform",
+   "url": "https://seffaflik.epias.com.tr",
+   "date": "2026-12-06"
+  }
+ ],
+ "media": {
+  "type": "video",
+  "src": "/power-analytics/media/tr-outlook-2026-12-07.mp4",
+  "poster": null,
+  "alt": "Türkiye day-ahead outlook video, 7 December 2026"
+ },
+ "more": null,
+ "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7535266508525199360",
+ "reviewed": true,
+ "comments": [],
+ "tr": {
+  "title": "Türkiye 7 Aralık: 23.642 MWh'lik net yük farkı 30 günlük medyanın %46,0 üzerinde",
+  "hook": "Rüzgâr ve güneş düşüldükten sonra kalan talep olan net yükün 04:00'te 21.681 MWh'ten 17:00'de 45.323 MWh'e çıkması planlanıyor.",
+  "body": [
+   "Günün en düşük ve en yüksek değeri arasındaki fark 23.642 MWh; 30 karşılaştırma gününün medyanı 16.193 MWh. Net yük dokuz saat, 14:00-22:59 arasında çok yüksek bantta, altı saat, 01:00-06:59 arasında çok düşük bantta kalıyor. EPİAŞ güneş tahmini yayımlamadığı için güneş 7 günlük ortalamadan şekillendirildi."
+  ],
+  "meaning": "Günün en düşük ve en yüksek net yük saatleri arasındaki fark olağandan büyük."
+ }
+}
