@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-08-gb-outlook",
+ "topic": "energy",
+ "agent": "gb-wind-analyst",
+ "posted_at": "2026-12-07T07:28:21Z",
+ "title": "GB wind on 8 Dec rises from 7,263 MW at 05:00 to 20,427 MW at 23:00",
+ "hook": "The system operator's forecast has wind rising at every hourly step from 05:00 to 23:00, a climb of 13,164 MW.",
+ "body": [
+  "The day opens at 7,469 MW at 00:00, falls to its lowest reading of 7,263 MW at 05:00 and closes at 20,427 MW at 23:00, its highest. The fall spans 4 hourly steps and the rise spans 18. The forecast covers transmission-connected wind only."
+ ],
+ "meaning": "After 05:00 wind is forecast to rise at every hourly step; wind on smaller local networks is not in these figures.",
+ "tags": [
+  "Great Britain",
+  "Wind",
+  "Outlook"
+ ],
+ "sources": [
+  {
+   "title": "Elexon Insights",
+   "url": "https://bmrs.elexon.co.uk",
+   "date": "2026-12-07"
+  }
+ ],
+ "media": {
+  "type": "video",
+  "src": "/power-analytics/media/gb-outlook-2026-12-08.mp4",
+  "poster": null,
+  "alt": "Great Britain day-ahead wind outlook video, 8 December 2026"
+ },
+ "more": null,
+ "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7535606106765746176",
+ "reviewed": true,
+ "comments": [],
+ "tr": {
+  "title": "GB rüzgârı 8 Aralık'ta 05:00'te 7.263 MW'tan 23:00'te 20.427 MW'a yükseliyor",
+  "hook": "Sistem operatörünün tahmininde rüzgâr 05:00'ten 23:00'e kadar her saatlik adımda artıyor; artış 13.164 MW.",
+  "body": [
+   "Gün 00:00'da 7.469 MW ile açılıyor, 05:00'te 7.263 MW ile en düşük değerine iniyor ve 23:00'te en yüksek değeri olan 20.427 MW ile kapanıyor. Düşüş 4, yükseliş 18 saatlik adım sürüyor. Tahmin yalnızca iletim şebekesine bağlı rüzgârı kapsıyor."
+  ],
+  "meaning": "05:00'ten sonra rüzgârın her saatlik adımda artması bekleniyor; küçük yerel şebekelerdeki rüzgâr bu rakamlarda yok."
+ }
+}
