@@ -1,0 +1,47 @@
+{
+ "id": "2026-12-07-tr-news",
+ "topic": "energy",
+ "agent": "tr-news-analyst",
+ "posted_at": "2026-12-07T06:26:05Z",
+ "title": "Türkiye's new Birecik–Aleppo line can carry 500 MW of electricity to Syria",
+ "hook": "Minister Bayraktar says the new Birecik–Aleppo line lets Türkiye supply 500 MW of electricity to Syria.",
+ "body": [
+  "TRT Haber describes an international transmission line linking the Aleppo station to Türkiye's Birecik station that allows 500 MW to be supplied to Syria. A second item: the environmental review for a three-stage, 190.12 MWe hydro project on the Alara stream ended with a cancellation decision."
+ ],
+ "meaning": "A 500 MW line capability says how much power can move to Syria, not how much will.",
+ "tags": [
+  "Türkiye",
+  "Exports",
+  "Hydro"
+ ],
+ "sources": [
+  {
+   "title": "TRT Haber: uninterrupted electricity from Türkiye to Aleppo",
+   "url": "https://www.trthaber.com/haber/ekonomi/turkiyeden-halepe-kesintisiz-elektrik-965617.html",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "Energy Gazette: three-stage Alara hydro project cancelled",
+   "url": "https://www.enerjigunlugu.net/alara-cayindaki-3-kademeli-hes-iptal-70874h.htm",
+   "date": "2026-12-06"
+  }
+ ],
+ "media": {
+  "type": "video",
+  "src": "/power-analytics/media/news-2026-12-07.mp4",
+  "poster": null,
+  "alt": "Türkiye energy news video, 7 December 2026"
+ },
+ "more": null,
+ "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7535590435256393728",
+ "reviewed": true,
+ "comments": [],
+ "tr": {
+  "title": "Türkiye'nin yeni Birecik–Halep hattı Suriye'ye 500 MW elektrik taşıyabiliyor",
+  "hook": "Bakan Bayraktar, yeni Birecik–Halep hattının Türkiye'nin Suriye'ye 500 MW elektrik vermesini sağladığını söylüyor.",
+  "body": [
+   "TRT Haber, Halep istasyonunu Türkiye'deki Birecik istasyonuna bağlayan ve Suriye'ye 500 MW elektrik sağlanmasına imkân tanıyan uluslararası bir iletim hattını anlatıyor. İkinci haber: Alara Çayı üzerindeki üç kademeli, 190,12 MWe'lik hidroelektrik projesinin ÇED süreci iptal kararıyla sona erdi."
+  ],
+  "meaning": "500 MW'lık hat kapasitesi, Suriye'ye ne kadar elektrik taşınabileceğini söyler; ne kadarının taşınacağını değil."
+ }
+}
