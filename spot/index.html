@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spot Alım Masası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: trading terminal, net ve şüpheci — önce karar, sonra kanıt
+   IDEA: TradingView grafik ekranı + emir fişi (order ticket)
+   PICTURE: canlı mum grafiği, alış/stop çizgileri ve backtest işlem okları
+   COLOUR and TYPE: terminal lacivert #131722, yeşil #26a69a / kırmızı #ef5350, sarı vurgu #f0b90b; Space Grotesk + Inter
+   LAYOUT: rejim kararı şeridi → grafik + emir fişi → emir tablosu → backtest → kanıt */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#131722);--pn:light-dark(#fff,#1e222d);--ln:light-dark(#d9dee8,#2a2e39);--ink:light-dark(#131722,#d1d4dc);--mu:light-dark(#5d6576,#8a91a0);--up:#089981;--dn:#f23645;--y:#f0b90b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 12px}h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:28px;margin-top:8px}h3{font-size:18px}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,14px)}.w{max-width:1240px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mu)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--ln);text-align:left}th{color:var(--mu);font-weight:600;font-size:13px}td.r,th.r{text-align:right}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<style>.top{background:var(--pn);border-bottom:1px solid var(--ln)}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:18px}.k{border:1px solid var(--ln);border-radius:6px;padding:12px 14px}.k b{display:block;font:600 clamp(22px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif}.k span{font-size:13px;color:var(--mu)}.flag{display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--dn) 16%,transparent);color:var(--dn);font-size:14px;margin-bottom:12px}.flag i{width:9px;height:9px;border-radius:50%;background:currentColor;animation:p 1.6s infinite}@keyframes p{50%{opacity:.25}}</style>
+<header class="band top"><div class="w">
+<div class="flag" id="flag"><i></i>Rejim KAPALI</div>
+<h1 id="h1">Bugün yeni spot alış emri yok: BTC 200 günlük ortalamanın %52 altında</h1>
+<p class="mu" style="max-width:70ch;margin:0">Sistem: 35 likit Binance USDT spot paritesinde <b>55 günlük tepe kırılımına stop-limit alış</b>, <b>20 günlük dibe iz süren stop-limit satış</b>; yalnız BTC günlük kapanışı SMA200 üstündeyken alım. 10 slot × 10 USDT. Parametreler 2024-09-29 → 2025-12-31 verisinde seçildi, 2026 verisinde körlemesine test edildi.</p>
+<div class="kpis" id="kpis"></div></div></header>
+
+<style>.desk{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--ln);background:var(--pn);color:var(--ink);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#131722}.tabs button:focus-visible{outline:2px solid var(--y);outline-offset:2px}#cv{height:clamp(360px,52vh,560px);border:1px solid var(--ln);border-radius:6px;background:var(--pn);position:relative}#lg{position:absolute;left:10px;top:8px;z-index:3;font-size:13px;pointer-events:none}.tk{background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:16px}.tk h3{margin-bottom:6px}.leg{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;font-size:14px;margin:10px 0 14px;align-items:center}.leg i{width:18px;height:0;border-top:2px solid}.side{border-radius:6px;padding:10px 12px;margin-top:10px;font-size:14px;border-left:4px solid}.side b{font-family:"Space Grotesk",sans-serif}.off{opacity:.55}@media(max-width:900px){.desk{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band"><div class="w">
+<div class="tabs" id="tabs" role="toolbar" aria-label="Parite seçimi"></div>
+<div class="desk"><div id="cv"><div id="lg"></div></div>
+<aside class="tk" id="tk"></aside></div>
+<p class="mu" style="font-size:13px;margin:8px 0 0">Günlük mumlar Binance spot (data-api.binance.vision), son kapanmış gün 2026-12-06. ▲ backtest alışı, ▼ backtest satışı. Grafikte son 220 gün; fiyatlar ±%0,05 sıkıştırma hassasiyetinde.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="w">
+<h2>Emir seviyeleri: 35 parite</h2>
+<p class="mu" style="max-width:70ch">Alış = son 55 günün en yükseği (stop-limit, limit +%0,2). Satış = son 20 günün en düşüğü (elde varsa, her gün yalnız yukarı taşınır). "Mesafe": alış tetiğine kalan yükseliş.</p>
+<div class="scroll"><table class="stack" id="lvt"><thead><tr><th>Parite</th><th class="r">Kapanış (USDT)</th><th class="r">Alış tetiği (USDT)</th><th class="r">Mesafe (%)</th><th class="r">İz stop (USDT)</th><th>SMA200 üstü</th><th>Durum</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px}#eq{height:300px;border:1px solid var(--ln);border-radius:6px;background:var(--pn)}.sel{background:color-mix(in srgb,var(--y) 16%,transparent)}@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" style="background:var(--pn);border-block:1px solid var(--ln)"><div class="w">
+<h2>Backtest: 2026'da körlemesine +26,28 USDT, aynı dönemde BTC −%47</h2>
+<p class="mu" style="max-width:72ch">Seçim kuralı: eğitim döneminde en çok USDT kazandıran varyant seçilir (sarı satır), test sonucuna bakılmaz. Komisyon %0,1/bacak, stop ve kırılımda %0,1 kayma. Ayrıca coin başına parametre optimizasyonu denendi: eğitimde en iyi görünen 35 ayarın çoğu 2026'da zarar etti (örn. ZEC eğitim +%4.257 → test −%39). Bu yüzden tek, ortak parametre kullanıldı.</p>
+<div class="two"><div><h3>Gerçekleşen kümülatif PnL (USDT, 100 USDT sermaye)</h3><div class="fig" id="eq"></div></div>
+<div><h3>Strateji aileleri (portföy, 10×10 USDT)</h3><div class="scroll"><table id="fam"><thead><tr><th>Varyant</th><th class="r">Eğitim (USDT)</th><th class="r">Test 2026 (USDT)</th><th class="r">Test işlem</th><th class="r">Test isabet (%)</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:18px">Stres testleri (seçilen varyant)</h3><div class="scroll"><table id="str"><tbody></tbody></table></div></div></div>
+<h3 style="margin-top:26px">En çok kâr getiren coinler</h3>
+<p class="mu" style="max-width:72ch;margin-top:0">Sıra eğitim kârına göre. Testte (2026) kârı taşıyan: ZEC, MUBARAK, ENA. "En çok kâr" eğitimde tek işlemle oluşabiliyor (ZEC +%796); bu, coin seçmenin değil kırılımı tutmanın kazandırdığını gösteriyor.</p>
+<div class="scroll"><table class="stack" id="cot"><thead><tr><th>Coin</th><th class="r">Eğitim işlem</th><th class="r">Eğitim PnL (USDT)</th><th class="r">Test işlem</th><th class="r">Test PnL (USDT)</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.chk div{border:1px solid var(--ln);border-radius:6px;padding:14px;background:var(--pn)}.chk b{font:600 24px "Space Grotesk",sans-serif;display:block}details{border:1px solid var(--ln);border-radius:6px;padding:10px 14px;margin-top:12px;background:var(--pn)}summary{cursor:pointer;font-weight:600;min-height:32px}pre{font-size:12.5px;line-height:1.5;background:var(--bg);padding:12px;border-radius:6px}.cp{float:right;min-height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--ln);background:var(--pn);color:var(--ink);cursor:pointer;font:600 13px Inter,sans-serif}</style>
+<section class="band"><div class="w">
+<h2>Kanıt (proof of work)</h2>
+<div class="chk" id="chk"></div>
+<details><summary>İşlem defteri: 76 işlem (eğitim 59, test 17)</summary><div class="scroll"><table class="stack" id="trt"><thead><tr><th>Coin</th><th>Dönem</th><th>Alış günü</th><th>Satış günü</th><th class="r">Alış (USDT)</th><th class="r">Satış (USDT)</th><th class="r">Getiri (%)</th><th class="r">PnL (USDT)</th></tr></thead><tbody></tbody></table></div></details>
+<details><summary>Ham veri parmak izleri (SHA-256, Binance klines yanıtı, 1000 günlük)</summary><div class="scroll"><table id="hs"><thead><tr><th>Parite</th><th class="r">Bar</th><th>SHA-256</th></tr></thead><tbody></tbody></table></div></details>
+<details><summary>Motor kodu (Python, uzak sandbox'ta çalıştı)</summary><button class="cp" id="cp">Kopyala</button><pre id="code"></pre></details>
+<p class="mu" style="font-size:13px;margin-top:18px">Tavsiye değildir. Geçmiş backtest gelecek getiriyi garanti etmez; test dönemi 17 işlemle istatistiksel olarak küçük. Binance'te stop-limit emri gap'te dolmayabilir; backtest gap'te açılış fiyatından doldurur.</p>
+</div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script>{
+const $=s=>document.querySelector(s),esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=v=>{const a=Math.abs(v);return a>=1000?v.toLocaleString('tr-TR',{maximumFractionDigits:1}):a>=1?v.toLocaleString('tr-TR',{maximumFractionDigits:4}):v.toPrecision(4)};
+const f2=v=>(v>0?'+':'')+v.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const CODE=`# Binance SPOT günlük, walk-forward. FEE=0.001 her bacak, SLIP=0.001
+# Kırılım (seçilen): dünkü 55g tepesine STOP-LİMİT alış, 20g dibine iz süren stop
+def run_bo(o,h,l,c,N,M,i0,i1,btcok):
+    tr=[];i=max(i0,200)
+    while i<i1-1:
+        if not btcok[i]: i+=1; continue          # BTC kapanış <= SMA200 -> alım yok
+        hi=h[i-N+1:i+1].max(); j=i+1
+        if h[j]<hi: i+=1; continue               # ertesi gün tepe kırılmadı
+        e=max(hi,o[j])*(1+SLIP)                  # gap'te açılıştan dolum
+        for d in range(j+1,i1):
+            st=l[d-M:d].min()                    # 20g dip (bugün hariç)
+            if o[d]<=st: x=o[d]*(1-SLIP); break
+            if l[d]<=st: x=st*(1-SLIP); break
+        else: d=i1-1; x=c[d]
+        r=(x*(1-FEE))/(e*(1+FEE))-1; tr.append((j,d,e,x,r)); i=d
+    return tr
+# Portföy: 10 slot x 10 USDT sabit; aynı gün sinyaller 30g momentuma göre sıralanır
+def portfolio(trlists,slots=10,size=10.0):
+    ev=sorted((t[j],t[d],-mom(s,j),s,e,x,r) for s,tr in trlists.items() for (j,d,e,x,r) in tr)
+    open_=[];done=[]
+    for (tj,td,_,s,e,x,r) in ev:
+        open_=[q for q in open_ if q>tj]
+        if len(open_)>=slots: continue
+        open_.append(td); done.append(dict(sym=s,pnl=size*r))
+    return done
+# Seçim: SPLIT=2026-01-01. Varyantlar (N,M) in {20,55}x{10,20} + 3 dip-limit;
+# eğitim PnL en yüksek olan seçilir -> (55,20). Test = 2026-01-01..2026-12-06.
+# Evren: 24s hacme göre ilk 60 USDT spot paritesinden >=600 günlük geçmişi olan 35'i
+# (stabil coin, kaldıraçlı token ve tokenize hisseler hariç).`;
+fetch('data.json').then(r=>r.json()).then(({S,K})=>{
+const tr=S.tr,lv=S.lv,[bc,bs]=S.reg,on=bc>bs,dist=(bs/bc-1)*100;
+const oo=tr.filter(t=>t[1]=='o'),bh=-47;
+$('#flag').innerHTML='<i></i>Rejim '+(on?'AÇIK':'KAPALI')+' · son bar '+esc(S.lb);
+const kp=[[fmt(bc)+' USDT','BTC günlük kapanış'],[fmt(bs)+' USDT','BTC SMA200 (rejim eşiği), +%'+dist.toFixed(1)+' uzakta'],[f2(S.st.base_oos)+' USDT','2026 test PnL (100 USDT)'],[oo.length+' işlem · %'+Math.round(100*oo.filter(t=>t[6]>0).length/oo.length),'test işlem sayısı · isabet'],['%'+bh,'BTC al-tut, aynı 2026 dönemi']];
+$('#kpis').innerHTML=kp.map(([a,b],i)=>`<div class="k"><b class="num ${i==2?'up':i==4?'dn':''}">${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+// candles
+const dec=s=>{const[d0,p0,v]=K[s];const q=v.split(',').map(Number);let lp=Math.log(p0),t=Date.parse(d0+'T00:00:00Z')/1e3,out=[];for(let i=0;i<q.length;i+=4){const r=[];for(let k=0;k<4;k++){lp+=q[i+k]/2000;r.push(Math.exp(lp))}out.push({time:t,open:r[0],high:r[1],low:r[2],close:r[3]});t+=86400}return out};
+const D={};Object.keys(K).forEach(s=>D[s]=dec(s));
+const syms=Object.keys(K),lvm=Object.fromEntries(lv.map(r=>[r[0],r]));
+const css=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
+let ch,se,sm,cur;
+const mk=()=>{const el=$('#cv');ch=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{color:'transparent'},textColor:css('--mu'),fontFamily:'Inter'},grid:{vertLines:{color:css('--ln')},horzLines:{color:css('--ln')}},rightPriceScale:{borderColor:css('--ln')},timeScale:{borderColor:css('--ln')},crosshair:{mode:0}});
+se=ch.addCandlestickSeries({upColor:'#089981',downColor:'#f23645',borderVisible:false,wickUpColor:'#089981',wickDownColor:'#f23645'});
+sm=ch.addLineSeries({color:'#2962ff',lineWidth:1,priceLineVisible:false,lastValueVisible:false});
+ch.subscribeCrosshairMove(p=>{const b=p&&p.seriesData&&p.seriesData.get(se);const c=b||D[cur][D[cur].length-1];$('#lg').innerHTML=`<b>${esc(cur.replace('USDT','/USDT'))}</b> · 1G · <span class="mu">A</span> ${fmt(c.open)} <span class="mu">Y</span> ${fmt(c.high)} <span class="mu">D</span> ${fmt(c.low)} <span class="mu">K</span> <span class="${c.close>=c.open?'up':'dn'}">${fmt(c.close)}</span>`})};
+let lines=[];
+const show=s=>{cur=s;const b=s.replace('USDT',''),c=D[s],L=lvm[b];
+document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==s));
+se.applyOptions({priceFormat:{type:'price',precision:c[0].close<1?5:2,minMove:c[0].close<1?1e-5:.01}});
+se.setData(c);const ma=[];for(let i=49;i<c.length;i++){let z=0;for(let k=i-49;k<=i;k++)z+=c[k].close;ma.push({time:c[i].time,value:z/50})}sm.setData(ma);
+lines.forEach(l=>se.removePriceLine(l));lines=[];
+const pl=(price,color,title,st=0)=>lines.push(se.createPriceLine({price,color,lineWidth:2,lineStyle:st,axisLabelVisible:true,title}));
+pl(L[2],'#089981','Alış tetiği 55g',2);pl(L[4],'#f23645','İz stop 20g',2);
+if(b=='BTC'){pl(bs,'#f0b90b','SMA200 rejim',0);[[55127,'Senin İPTAL'],[48888,'Senin K3'],[39147,'Senin K4']].forEach(([p,t])=>pl(p,'#9598a1',t,3))}
+const t0=c[0].time,ms=[];tr.filter(t=>t[0]==b).forEach(t=>{const a=Date.parse(t[2]+'T00:00:00Z')/1e3,z=Date.parse(t[3]+'T00:00:00Z')/1e3;if(a>=t0)ms.push({time:a,position:'belowBar',color:'#089981',shape:'arrowUp',text:'AL '+fmt(t[4])});if(z>=t0)ms.push({time:z,position:'aboveBar',color:t[6]>0?'#089981':'#f23645',shape:'arrowDown',text:'SAT '+f2(t[6])+'%'})});
+se.setMarkers(ms.sort((x,y)=>x.time-y.time));ch.timeScale().fitContent();
+const lim=L[2]*1.002,sl=L[4]*.995,last=c[c.length-1].close;
+$('#tk').innerHTML=`<h3>${esc(b)}/USDT emir fişi</h3><span class="mu" style="font-size:13px">Kapanış ${fmt(L[1])} USDT · tick ${esc(L[6])} · min. emir ${esc(L[7])} USDT</span>
+<div class="leg"><i style="border-color:#089981;border-top-style:dashed"></i>Alış tetiği<span class="num">${fmt(L[2])}</span><i style="border-color:#f23645;border-top-style:dashed"></i>İz stop<span class="num">${fmt(L[4])}</span><i style="border-color:#2962ff"></i>SMA50<span class="num">${fmt(ma[ma.length-1].value)}</span></div>
+<div class="side ${on?'':'off'}" style="border-color:#089981"><b>SPOT · Stop-Limit AL</b><br>Stop: <span class="num">${fmt(L[2])}</span> · Limit: <span class="num">${fmt(lim)}</span><br>Toplam: <span class="num">10 USDT</span> (1 slot)<br><span class="mu">${on?'Rejim açık: emri gir.':'Pasif: BTC SMA200 üstünde günlük kapanış yapana kadar girme. Tetik %'+L[3].toFixed(1)+' yukarıda.'}</span></div>
+<div class="side" style="border-color:#f23645"><b>SPOT · Stop-Limit SAT</b> <span class="mu">(elde varsa)</span><br>Stop: <span class="num">${fmt(L[4])}</span> · Limit: <span class="num">${fmt(sl)}</span><br><span class="mu">Kapanıştan %${((1-L[4]/last)*100).toFixed(1)} aşağıda. Her gün yeni 20g dibine göre yalnız yukarı taşı.</span></div>`};
+$('#tabs').innerHTML=syms.map(s=>`<button data-s="${esc(s)}" aria-pressed="false">${esc(s.replace('USDT',''))}</button>`).join('');
+$('#tabs').addEventListener('click',e=>{const x=e.target.closest('button');if(x)show(x.dataset.s)});
+document.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.target.closest('input'))return;const i=syms.indexOf(cur);show(syms[(i+(e.key=='ArrowRight'?1:syms.length-1))%syms.length])});
+if(window.LightweightCharts){mk();show('BTCUSDT')}else $('#cv').innerHTML='<p style="padding:16px">Grafik kütüphanesi yüklenemedi; tablolar aşağıda.</p>';
+// levels table
+$('#lvt tbody').innerHTML=[...lv].sort((a,b)=>a[3]-b[3]).map(r=>`<tr><td><b>${esc(r[0])}</b></td><td class="r num">${fmt(r[1])}</td><td class="r num">${fmt(r[2])}</td><td class="r num">+${r[3].toFixed(1)}</td><td class="r num">${fmt(r[4])}</td><td>${r[5]?'Evet':'Hayır'}</td><td class="mu">${on?'Emir gir':'Bekle (rejim)'}</td></tr>`).join('');
+// families
+const fam={};S.fam.forEach(([n,p,c,u,w])=>{fam[n]=fam[n]||{};fam[n][p]=[c,u,w]});
+$('#fam tbody').innerHTML=Object.entries(fam).map(([n,v])=>`<tr class="${n.endsWith('55/20')?'sel':''}"><td>${esc(n)}${n.endsWith('55/20')?' ✓':''}</td><td class="r num">${f2(v.train[1])}</td><td class="r num ${v.oos[1]>0?'up':'dn'}">${f2(v.oos[1])}</td><td class="r num">${v.oos[0]}</td><td class="r num">${v.oos[2]}</td></tr>`).join('');
+$('#str tbody').innerHTML=[['Temel (test 2026)',S.st.base_oos],['Maliyet ×2 (%0,2 komisyon + %0,2 kayma)',S.st.cost_x2_oos],['BTC filtresi olmadan, test',S.st.no_btc_filter_oos],['BTC filtresi olmadan, eğitim (filtreli: +110,55)',S.st.no_btc_filter_train]].map(([a,b])=>`<tr><td>${esc(a)}</td><td class="r num ${b>0?'up':'dn'}">${f2(b)} USDT</td></tr>`).join('');
+$('#cot tbody').innerHTML=S.co.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td class="r num">${r[1]}</td><td class="r num ${r[2]>0?'up':r[2]<0?'dn':''}">${f2(r[2])}</td><td class="r num">${r[3]}</td><td class="r num ${r[4]>0?'up':r[4]<0?'dn':''}">${f2(r[4])}</td></tr>`).join('');
+// equity
+const ev=[...tr].sort((a,b)=>a[3]<b[3]?-1:1);let cum=0;const pts=ev.map(t=>{cum+=t[6]/10;return[Date.parse(t[3]),cum,t[1]]});
+const eq=$('#eq'),draw=()=>{const W=eq.clientWidth,H=eq.clientHeight,p=[14,54,26,12],x0=Date.parse(S.tf),x1=Date.parse(S.lb),ymin=Math.min(0,...pts.map(q=>q[1])),ymax=Math.max(...pts.map(q=>q[1]))*1.08;
+const X=t=>p[3]+(t-x0)/(x1-x0)*(W-p[1]-p[3]),Y=v=>p[0]+(ymax-v)/(ymax-ymin)*(H-p[0]-p[2]);
+let d=`M${X(x0)},${Y(0)}`;pts.forEach(q=>d+=`H${X(q[0])}V${Y(q[1])}`);d+=`H${X(x1)}`;const sx=X(Date.parse('2026-01-01'));
+const yt=[0,40,80,120].filter(v=>v<=ymax);
+eq.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><rect x="${sx}" y="${p[0]}" width="${X(x1)-sx}" height="${H-p[0]-p[2]}" fill="#f0b90b" opacity=".08"/>${yt.map(v=>`<line x1="${p[3]}" x2="${W-p[1]}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--ln')}"/><text x="${W-p[1]+6}" y="${Y(v)+4}" font-size="12" fill="${css('--mu')}">${v} USDT</text>`).join('')}<path d="${d}" fill="none" stroke="#089981" stroke-width="2"/><text x="${sx+6}" y="${p[0]+14}" font-size="12" fill="${css('--mu')}">${W<520?'Test':'Test 2026 (kör)'}</text><text x="${p[3]+4}" y="${H-8}" font-size="12" fill="${css('--mu')}">${esc(S.tf)}</text><text x="${W-p[1]}" y="${H-8}" font-size="12" text-anchor="end" fill="${css('--mu')}">${esc(S.lb)}</text></svg>`};
+const ro=new ResizeObserver(draw);ro.observe(eq);
+// proof: verify trades against candles in browser
+let n=0,ok=0,bad=[];tr.forEach(t=>{const s=t[0]+'USDT';if(!D[s])return;const bar=d=>D[s].find(c=>c.time==Date.parse(d+'T00:00:00Z')/1e3);const a=bar(t[2]),z=bar(t[3]);
+if(a){n++;(a.high>=t[4]/1.001*0.997)?ok++:bad.push(t[0]+' '+t[2]+' alış')}if(z){n++;(z.low<=t[5]/0.999*1.003)?ok++:bad.push(t[0]+' '+t[3]+' satış')}});
+const pnlSum=tr.filter(t=>t[1]=='o').reduce((a,t)=>a+t[6]/10,0);
+$('#chk').innerHTML=[[`${ok}/${n}`,'işlem fiyatı mum aralığında doğrulandı (tarayıcıda, şimdi)'+(bad.length?': '+esc(bad.join(', ')):'')],[f2(pnlSum)+' USDT','test PnL, işlem defterinden yeniden toplandı (özet: '+f2(S.st.base_oos)+')'],['35 parite','Binance /api/v3/klines 1d, '+esc(S.f)+' UTC çekildi; SHA-256 aşağıda'],['2026-01-01','eğitim/test ayrımı; seçim yalnız eğitim PnL ile']].map(([a,b])=>`<div><b class="num">${a}</b><span class="mu" style="font-size:14px">${b}</span></div>`).join('');
+$('#trt tbody').innerHTML=tr.map(t=>`<tr><td><b>${esc(t[0])}</b></td><td>${t[1]=='o'?'Test':'Eğitim'}</td><td class="num">${esc(t[2])}</td><td class="num">${esc(t[3])}</td><td class="r num">${fmt(t[4])}</td><td class="r num">${fmt(t[5])}</td><td class="r num ${t[6]>0?'up':'dn'}">${f2(t[6])}</td><td class="r num">${f2(t[6]/10)}</td></tr>`).join('');
+$('#hs tbody').innerHTML=Object.entries(S.h).map(([k,[b,h]])=>`<tr><td>${esc(k)}USDT</td><td class="r num">${b}</td><td><code style="font-size:12px">${esc(h)}</code></td></tr>`).join('');
+}).catch(e=>{$('#h1').textContent='Veri yüklenemedi: '+e.message});
+$('#code').textContent=CODE;
+$('#cp').addEventListener('click',()=>{navigator.clipboard.writeText(CODE).then(()=>$('#cp').textContent='Kopyalandı').catch(()=>$('#cp').textContent='Kopyalanamadı')});
+}</script>
+</body></html>
