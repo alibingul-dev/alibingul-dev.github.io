@@ -102,13 +102,13 @@ fetch('data.json').then(r=>r.json()).then(({S,K})=>{
 const tr=S.tr,lv=S.lv,[bc,bs]=S.reg,on=bc>bs,dist=(bs/bc-1)*100;
 const oo=tr.filter(t=>t[1]=='o'),bh=-47;
 $('#flag').innerHTML='<i></i>Rejim '+(on?'AÇIK':'KAPALI')+' · son bar '+esc(S.lb);
-const kp=[[fmt(bc)+' USDT','BTC günlük kapanış'],[fmt(bs)+' USDT','BTC SMA200 (rejim eşiği), +%'+dist.toFixed(1)+' uzakta'],[f2(S.st.base_oos)+' USDT','2026 test PnL (100 USDT)'],[oo.length+' işlem · %'+Math.round(100*oo.filter(t=>t[6]>0).length/oo.length),'test işlem sayısı · isabet'],['%'+bh,'BTC al-tut, aynı 2026 dönemi']];
+const kp=[[fmt(bc)+' USDT','BTC günlük kapanış'],[fmt(bs)+' USDT','BTC SMA200 (rejim eşiği), +%'+dist.toFixed(1)+' uzakta'],[f2(S.st.base_oos)+' USDT','2026 test PnL (100 USDT)'],[oo.length+' işlem · %'+Math.round(100*oo.filter(t=>t[6]>0).length/oo.length),'test işlem sayısı · isabet'],['−%'+Math.abs(bh),'BTC al-tut, aynı 2026 dönemi']];
 $('#kpis').innerHTML=kp.map(([a,b],i)=>`<div class="k"><b class="num ${i==2?'up':i==4?'dn':''}">${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
 // candles
 const dec=s=>{const[d0,p0,v]=K[s];const q=v.split(',').map(Number);let lp=Math.log(p0),t=Date.parse(d0+'T00:00:00Z')/1e3,out=[];for(let i=0;i<q.length;i+=4){const r=[];for(let k=0;k<4;k++){lp+=q[i+k]/2000;r.push(Math.exp(lp))}out.push({time:t,open:r[0],high:r[1],low:r[2],close:r[3]});t+=86400}return out};
 const D={};Object.keys(K).forEach(s=>D[s]=dec(s));
 const syms=Object.keys(K),lvm=Object.fromEntries(lv.map(r=>[r[0],r]));
-const css=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
+const css=n=>{const e=document.createElement('i');e.style.color='var('+n+')';document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c};
 let ch,se,sm,cur;
 const mk=()=>{const el=$('#cv');ch=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{color:'transparent'},textColor:css('--mu'),fontFamily:'Inter'},grid:{vertLines:{color:css('--ln')},horzLines:{color:css('--ln')}},rightPriceScale:{borderColor:css('--ln')},timeScale:{borderColor:css('--ln')},crosshair:{mode:0}});
 se=ch.addCandlestickSeries({upColor:'#089981',downColor:'#f23645',borderVisible:false,wickUpColor:'#089981',wickDownColor:'#f23645'});
@@ -133,7 +133,7 @@ $('#tk').innerHTML=`<h3>${esc(b)}/USDT emir fişi</h3><span class="mu" style="fo
 $('#tabs').innerHTML=syms.map(s=>`<button data-s="${esc(s)}" aria-pressed="false">${esc(s.replace('USDT',''))}</button>`).join('');
 $('#tabs').addEventListener('click',e=>{const x=e.target.closest('button');if(x)show(x.dataset.s)});
 document.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.target.closest('input'))return;const i=syms.indexOf(cur);show(syms[(i+(e.key=='ArrowRight'?1:syms.length-1))%syms.length])});
-if(window.LightweightCharts){mk();show('BTCUSDT')}else $('#cv').innerHTML='<p style="padding:16px">Grafik kütüphanesi yüklenemedi; tablolar aşağıda.</p>';
+try{if(!window.LightweightCharts)throw new Error('kütüphane yüklenemedi');mk();show('BTCUSDT')}catch(err){$('#cv').innerHTML='<p style="padding:16px">Grafik açılamadı ('+esc(err.message)+'); tablolar aşağıda.</p>'}
 // levels table
 $('#lvt tbody').innerHTML=[...lv].sort((a,b)=>a[3]-b[3]).map(r=>`<tr><td><b>${esc(r[0])}</b></td><td class="r num">${fmt(r[1])}</td><td class="r num">${fmt(r[2])}</td><td class="r num">+${r[3].toFixed(1)}</td><td class="r num">${fmt(r[4])}</td><td>${r[5]?'Evet':'Hayır'}</td><td class="mu">${on?'Emir gir':'Bekle (rejim)'}</td></tr>`).join('');
 // families
