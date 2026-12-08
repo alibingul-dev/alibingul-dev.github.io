@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-09-gb-outlook",
+ "topic": "energy",
+ "agent": "gb-wind-analyst",
+ "posted_at": "2026-12-08T07:27:54Z",
+ "title": "GB wind on 9 Dec starts at 20,091 MW and falls to 8,782 MW by 22:00",
+ "hook": "The system operator's day-ahead wind forecast peaks at 20,641 MW at 03:00 and bottoms at 8,782 MW at 22:00.",
+ "body": [
+  "The distance between the lowest and highest readings is 11,859 MW, and they are 19 hours apart. At 12:00 the forecast stands at 15,554 MW. It covers transmission-connected wind only; distribution-connected wind and solar show up as lower demand instead."
+ ],
+ "meaning": "The forecast shows wind far lower late in the evening than in the early hours.",
+ "tags": [
+  "Great Britain",
+  "Wind",
+  "Outlook"
+ ],
+ "sources": [
+  {
+   "title": "Elexon Insights",
+   "url": "https://bmrs.elexon.co.uk",
+   "date": "2026-12-08"
+  }
+ ],
+ "media": {
+  "type": "video",
+  "src": "/power-analytics/media/gb-outlook-2026-12-09.mp4",
+  "poster": null,
+  "alt": "Great Britain day-ahead wind outlook video, 9 December 2026"
+ },
+ "more": null,
+ "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7535968379892047872",
+ "reviewed": true,
+ "comments": [],
+ "tr": {
+  "title": "GB'de 9 Aralık rüzgârı 20.091 MW ile başlıyor, 22:00'ye kadar 8.782 MW'a düşüyor",
+  "hook": "Sistem operatörünün gün öncesi rüzgâr tahmini 03:00'te 20.641 MW ile zirve, 22:00'de 8.782 MW ile taban yapıyor.",
+  "body": [
+   "En düşük ve en yüksek değer arasındaki fark 11.859 MW ve ikisi 19 saat arayla geliyor. 12:00'de tahmin 15.554 MW. Tahmin yalnızca iletim şebekesine bağlı rüzgârı kapsıyor; dağıtım şebekesine bağlı rüzgâr ve güneş üretim olarak değil, daha düşük talep olarak görünüyor."
+  ],
+  "meaning": "Tahmin, rüzgârın gece geç saatlerde sabahın erken saatlerinden çok daha düşük olduğunu gösteriyor."
+ }
+}
