@@ -56,6 +56,19 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <div class="scroll"><table class="stack" id="cot"><thead><tr><th>Coin</th><th class="r">Eğitim işlem</th><th class="r">Eğitim PnL (USDT)</th><th class="r">Test işlem</th><th class="r">Test PnL (USDT)</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
+<style>.wfk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 18px}.wfk div{background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:12px 14px;border-top:3px solid var(--c)}.wfk b{display:block;font:600 clamp(22px,2.4vw,28px)/1.1 "Space Grotesk",sans-serif}.wfk span{font-size:13px;color:var(--mu)}#wfeq{height:330px;border:1px solid var(--ln);border-radius:6px;background:var(--pn)}</style>
+<section class="band" id="wf" style="border-top:1px solid var(--ln)"><div class="w">
+<h2 id="wfh">En çok kâr testi</h2>
+<p class="mu" style="max-width:76ch" id="wfp"></p>
+<div class="wfk" id="wfk"></div>
+<h3>100 USDT'nin yolu (her çeyrek sonu açık pozisyonlar kapatılır)</h3>
+<div class="lgd"><span><i style="background:#2962ff"></i>Her çeyrek en çok kâra göre yeniden seç (senin limitin)</span><span><i style="background:#f0b90b"></i>Sabit sistem 55/20 + BTC süzgeci</span><span><i style="background:#ab47bc"></i>Limitsiz: 5 slot, bileşik</span><span><i style="background:#9598a1"></i>BTC al-tut</span></div>
+<div class="fig" id="wfeq"></div>
+<h3 style="margin-top:22px">Çeyrek çeyrek ne seçildi, ne oldu</h3>
+<div class="scroll"><table class="stack" id="wft"><thead><tr><th>Dönem</th><th>Seçilen kanal (alış/satış gün)</th><th>BTC süzgeci</th><th class="r">Başlangıç (USDT)</th><th class="r">Bitiş (USDT)</th><th class="r">İşlem</th><th class="r">Sabit 55/20 bitiş (USDT)</th></tr></thead><tbody></tbody></table></div>
+<ul class="why" id="wfy" style="margin-top:18px"></ul>
+</div></section>
+
 <style>.pro{background:var(--bg)}.cmp td.r{font-variant-numeric:tabular-nums;white-space:nowrap}.cmp th{text-align:right}.cmp th:first-child{text-align:left}.cmp .best{color:var(--up);font-weight:600}.cmp .worse{color:var(--dn)}.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px}#peq{height:320px;border:1px solid var(--ln);border-radius:6px 6px 0 0;background:var(--pn)}#pdd{height:120px;border:1px solid var(--ln);border-top:0;border-radius:0 0 6px 6px;background:var(--pn)}.lgd{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:6px 0}.lgd i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:6px}.mc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px}.mc>div{background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:14px}.hb{display:flex;align-items:flex-end;gap:2px;height:90px;margin:10px 0 6px}.hb span{flex:1;background:#2962ff;opacity:.75;border-radius:2px 2px 0 0;min-height:1px}.hb span.neg{background:#f23645}.why{columns:2 320px;column-gap:28px;padding-left:18px}.why li{break-inside:avoid;margin-bottom:8px}@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}</style>
 <section class="band pro" id="pro"><div class="w">
 <h2 id="proh">Profesyonel boyutlama</h2>
@@ -271,6 +284,30 @@ const W2=pd.clientWidth,H2=pd.clientHeight,mx=Math.max(...D1,...D2,...D3),Y2=v=>
 const ap=(a,c)=>`<path d="M${X(C[0][0])},${Y2(0)}${C.map((r,i)=>'L'+X(r[0]).toFixed(1)+','+Y2(a[i]).toFixed(1)).join('')}L${X(C[C.length-1][0])},${Y2(0)}Z" fill="${c}" opacity=".25" stroke="${c}"/>`;
 pd.innerHTML=`<svg viewBox="0 0 ${W2} ${H2}"><rect x="${sx}" y="0" width="${W2-pad[1]-sx}" height="${H2}" fill="#f0b90b" opacity=".07"/>${ap(D3,'#9598a1')}${ap(D1,'#f0b90b')}${ap(D2,'#2962ff')}${[0,25,50].filter(v=>v<=mx).map(v=>`<text x="${W2-pad[1]+6}" y="${Y2(v)+4}" font-size="12" fill="${css('--mu')}">−%${v}</text>`).join('')}<text x="${pad[3]+4}" y="${H2-6}" font-size="12" fill="${css('--mu')}">${esc(P.curve[0][0])}</text><text x="${W2-pad[1]}" y="${H2-6}" font-size="12" text-anchor="end" fill="${css('--mu')}">${esc(P.curve[P.curve.length-1][0])}</text></svg>`};
 const rop=new ResizeObserver(drawP);rop.observe(pe);}
+
+// ---- en çok kâr: kayan pencere ----
+{const F=S.wf,E=F.end,u=(v,d=2)=>Number(v).toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+$('#wfh').textContent=`En çok kâr: her çeyrek en kârlı ayarı kovalamak ${f2(E.wf-100)} USDT, sabit sistem ${f2(E.fx-100)} USDT kazandırdı`;
+$('#wfp').textContent=`Hedef yalnız sondaki USDT. ${F.n} ayar tarandı: alış kanalı 20/30/55/90 gün, satış kanalı 10/20/30 gün, BTC süzgeci açık/kapalı; senin limitin olan 10 işlem × 10 USDT sabit. Her çeyreğin başında, yalnız o güne kadarki veride en çok USDT kazandırmış ayar seçildi ve o çeyrek onunla işlendi; kâr/zarar sonraki çeyreğe taşındı. Dönem ${F.start} → ${S.lb}. Hiçbir seçim geleceği görmedi.`;
+const k=[[E.wf,'#2962ff','En çok kâr kovalayan (limit içinde)',F.mdd.wf],[E.fx,'#f0b90b','Sabit 55/20 + BTC süzgeci',F.mdd.fx],[E.un,'#ab47bc',`Limitsiz (${F.nu} ayar, 5 slot × 20 USDT, bileşik)`,F.mdd.un],[E.btc,'#9598a1','BTC al-tut',null]];
+$('#wfk').innerHTML=k.map(([v,c,l,m])=>`<div style="--c:${c}"><b class="num ${v>=100?'up':'dn'}">${u(v)} USDT</b><span>${esc(l)}<br>net ${f2(v-100)} USDT${m!=null?` · en büyük düşüş %${u(m,1)}`:''}</span></div>`).join('');
+$('#wft tbody').innerHTML=F.rows.map(r=>`<tr><td class="num">${esc(r[0])} → ${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3]=='yok'?'Kapalı':'Açık'}</td><td class="r num">${u(r[4])}</td><td class="r num ${r[5]>r[4]?'up':r[5]<r[4]?'dn':''}">${u(r[5])}</td><td class="r num">${r[6]}</td><td class="r num">${u(r[7])}</td></tr>`).join('');
+$('#wfy').innerHTML=[
+`<b>Kovalamak kaybettirdi:</b> geçmişte en kârlı görünen ayar (çoğu çeyrekte 30 günlük kanal, BTC süzgeci kapalı) bir sonraki çeyrekte o kadar kazandırmadı. 2026'nın ilk çeyreğinde süzgeç kapalı olduğu için düşen piyasada alım yaptı: ${u(F.rows[3][4])} → ${u(F.rows[3][5])} USDT.`,
+`<b>Sabit sistem önde:</b> 55/20 + BTC süzgeci aynı dönemde ${u(E.fx)} USDT'ye çıktı, düşüşü daha sığ (%${u(F.mdd.fx,1)} ↔ %${u(F.mdd.wf,1)}). Düşüş piyasasında hiç işlem açmaması parayı korudu.`,
+`<b>Limiti kaldırırsan:</b> 5 slot × 20 USDT ve bileşik büyümeyle ${u(E.un)} USDT. Ama bunun neredeyse tamamı tek çeyrekten (2026 Tem–Eyl: 110,96 → 266,46 USDT) geliyor, düşüş %${u(F.mdd.un,1)}. Bu, senin 10 × 10 USDT kuralını bozuyor.`,
+`<b>Ulaşılamaz tavan:</b> sonucu bilerek seçseydin en iyi tek ayar (${esc(F.ceil[0][1])}, süzgeç kapalı) ${u(F.ceil[0][0])} USDT yapardı. Gerçek seçimle bu rakama ulaşmanın yolu yok; tavan yalnız kıyas için.`,
+`<b>Bugünkü "en kârlı" ayar:</b> tüm veriyle seçilseydi ${esc(F.now[0][1])}, süzgeç kapalı çıkıyor. Kayan pencere testi bu tür seçimin bir sonraki dönemde tutmadığını gösterdi; o yüzden emir seviyeleri 55/20 + BTC süzgeciyle kalıyor.`,
+`<b>Sınır:</b> çeyrek sonunda pozisyonlar zorla kapatıldı; bu iki sistemi de eşit etkiliyor, ama sonuçları, pozisyonların çeyrek sınırında kapanmadığı tek parça koşudan daha düşük gösteriyor.`].map(x=>`<li>${x}</li>`).join('');
+const el=$('#wfeq'),C=F.curve.map(r=>[Date.parse(r[0]),r[1],r[2],r[3],r[4]]);
+const drawW=()=>{const W=el.clientWidth,H=el.clientHeight,p=[12,64,24,10],x0=C[0][0],x1=C[C.length-1][0],ymax=Math.max(...C.map(r=>Math.max(r[1],r[2],r[3],r[4])))*1.06,ymin=Math.min(...C.map(r=>Math.min(r[1],r[2],r[3],r[4])))*0.94;
+const X=t=>p[3]+(t-x0)/(x1-x0)*(W-p[1]-p[3]),Y=v=>p[0]+(ymax-v)/(ymax-ymin)*(H-p[0]-p[2]);
+const path=k=>C.map((r,i)=>(i?'L':'M')+X(r[0]).toFixed(1)+','+Y(r[k]).toFixed(1)).join(''),cols=[null,'#2962ff','#f0b90b','#ab47bc','#9598a1'];
+const qs=F.rows.map(r=>X(Date.parse(r[0]))),ticks=[50,100,150,200,250].filter(v=>v>=ymin&&v<=ymax);
+el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${qs.map(x=>`<line x1="${x}" x2="${x}" y1="0" y2="${H-p[2]}" stroke="${css('--ln')}" stroke-dasharray="3 4"/>`).join('')}${ticks.map(v=>`<line x1="${p[3]}" x2="${W-p[1]}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--ln')}"/><text x="${W-p[1]+6}" y="${Y(v)+4}" font-size="12" fill="${css('--mu')}">${v} USDT</text>`).join('')}
+${[4,3,2,1].map(k=>`<path d="${path(k)}" fill="none" stroke="${cols[k]}" stroke-width="${k==1||k==2?2.2:1.5}" ${k==3?'stroke-dasharray="5 3"':''}/>`).join('')}
+<text x="${p[3]+4}" y="${H-7}" font-size="12" fill="${css('--mu')}">${esc(F.curve[0][0])}</text><text x="${W-p[1]}" y="${H-7}" font-size="12" text-anchor="end" fill="${css('--mu')}">${esc(S.lb)}</text></svg>`};
+const row=new ResizeObserver(drawW);row.observe(el);}
 
 }).catch(e=>{$('#h1').textContent='Veri yüklenemedi: '+e.message});
 $('#code').textContent=CODE;
