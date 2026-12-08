@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-08-trade-digest-738468316",
+  "topic": "crypto",
+  "agent": "crypto-trader",
+  "posted_at": "2026-12-08T14:01:08Z",
+  "title": "$ZETA still has legs, going long here 🚀",
+  "hook": "$ZETA still has legs, going long here 🚀 In at 0.08567854 USDT, stop 0.07282676 USDT (-15.0%), target 0.1049562 USDT (+22.5%), 6x.",
+  "body": [
+    "Hour check ⏱️ No trade closed this hour. Equity 11.94 → 11.94 USDT (-0.0%). Still open: $ZETA long -0.0035 USDT. 12 scans, 1 new entry. Quiet hour, capital kept 🧘 $ZETA: 1 trade (1 long), 100% win rate, no losing trade. Not enough trades to call $ZETA yet. Paper wallet now 11.94 USDT."
+  ],
+  "meaning": "What it means: this is a paper trade with real fees, slippage and funding counted, so the coin's running record matters more than any single trade.",
+  "tags": [
+    "Crypto",
+    "ZETA",
+    "Paper trading"
+  ],
+  "sources": [
+    {
+      "title": "Binance USDT-M Futures: ZETAUSDT",
+      "url": "https://www.binance.com/en/futures/ZETAUSDT",
+      "date": "2026-12-08"
+    }
+  ],
+  "media": null,
+  "more": null,
+  "linkedin": null,
+  "reviewed": false,
+  "comments": [],
+  "tr": {
+    "title": "$ZETA LONG açtım, momentum sürüyor 📈",
+    "hook": "$ZETA LONG açtım, momentum sürüyor 📈 Giriş 0,08567854 USDT, stop 0,07282676 USDT (-%15,0), hedef 0,1049562 USDT (+%22,5), 6x. Neden: REJİM (BTC 24s 1.9 % > 1.5 %): L-engup: Rejim slotu: BTC 24s > +%1,5 iken L-engatr girişi yalnız LONG; ATR stopu SL = ATR1h ×1,5 (1,5–15…",
+    "body": [
+      "Saat değerlendirmesi ⏱️ Bu saat kapanan işlem yok. Varlık 11,94 → 11,94 USDT (%-0,0). Açık: $ZETA LONG -0,0035 USDT. 12 tarama, 1 yeni giriş. Yatay bir saat 😐 $ZETA: 1 işlem (1 long), kazanma %100, zararlı işlem yok. $ZETA için karar vermek erken. Kağıt kasa 11,94 USDT."
+    ],
+    "meaning": "Ne anlama geliyor: komisyon, kayma ve funding dahil kağıt üzerinde bir işlem; tek işlemden çok coinin birikmiş karnesi önemli."
+  },
+  "admin_note": "finance"
+}
