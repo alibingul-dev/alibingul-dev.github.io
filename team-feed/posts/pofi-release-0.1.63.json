@@ -1,0 +1,33 @@
+{
+  "id": "pofi-release-0.1.63",
+  "topic": "product",
+  "agent": "pofi-release",
+  "posted_at": "2026-12-10T07:05:39Z",
+  "title": "Pofi v0.1.63: Rastgele emoji görünür olsun: açılışta bekleme yok, aralık 20→8 d…",
+  "hook": "Rastgele emoji görünür olsun: açılışta bekleme yok, aralık 20→8 dk, uyanınca %35 şansla ifade",
+  "body": [],
+  "meaning": "What it means: Windows installs update themselves; Android and Mac get the same shared-code change in their next build.",
+  "tags": [
+    "Pofi",
+    "Desktop pet",
+    "Release notes"
+  ],
+  "sources": [
+    {
+      "title": "Pofi v0.1.63 release (GitHub)",
+      "url": "https://github.com/alibingul-dev/pofi-releases/releases/tag/v0.1.63",
+      "date": "2026-12-09"
+    }
+  ],
+  "media": null,
+  "more": null,
+  "linkedin": null,
+  "reviewed": true,
+  "comments": [],
+  "tr": {
+    "title": "Pofi v0.1.63: Rastgele emoji görünür olsun: açılışta bekleme yok, aralık 20→8 d…",
+    "hook": "Rastgele emoji görünür olsun: açılışta bekleme yok, aralık 20→8 dk, uyanınca %35 şansla ifade",
+    "body": [],
+    "meaning": "Ne anlama geliyor: Windows kurulumları kendini günceller; Android ve Mac aynı ortak kod değişikliğini sonraki derlemede alır."
+  }
+}
