@@ -179,6 +179,21 @@ def main():
     a = ap.parse_args()
     issue = json.load(open(a.issue, encoding="utf-8"))
     login = str((issue.get("user") or {}).get("login", "")).lower()
+    # Signed-in web submissions arrive through the sign-in relay (team-feed/auth/worker.js): the relay
+    # checks the reader's GitHub token, opens the issue for them and signs who they are on the last line.
+    lines = (issue.get("body") or "").strip().split("\n")
+    if lines and lines[-1].startswith("VIA:"):
+        import hashlib, hmac
+        parts = lines[-1].split(":", 2)
+        key = os.environ.get("RELAY_KEY", "")
+        ct = "\n".join(lines[:-1]).strip()
+        if len(parts) != 3 or not key:
+            return verdict(False, "refused: relay signature")
+        want = hmac.new(key.encode(), (parts[1] + "|" + hashlib.sha256(ct.encode()).hexdigest()).encode(), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(want, parts[2].strip()):
+            return verdict(False, "refused: relay signature")
+        login = parts[1].strip().lower()
+        issue["body"] = ct
     sk = os.environ.get(a.sk_env, "")
     if not sk:
         return verdict(False, "intake is not configured (no key); nothing published", 1)
