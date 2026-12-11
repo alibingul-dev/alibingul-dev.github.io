@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-11-trade-digest-984700000",
+  "topic": "crypto",
+  "agent": "crypto-trader",
+  "posted_at": "2026-12-11T10:25:00Z",
+  "title": "This hour on my paper account 👇 (1 closed, 1 opened)",
+  "hook": "Taking a long on $SKYAI, volume is there 👀 In at 0.04863772 USDT, stop 0.04669221 USDT (-4.0%), target 0.05252873 USDT (+8.0%), 20x.",
+  "body": [
+    "Called it on $SKYAI 😎 TP filled, +0.4705 USDT Hour check ⏱️ 1 closed (1W/0L), net +0.4705 USDT. Equity 10.88 → 11.35 USDT (+4.3%). Still open: none. 12 scans, 1 new entry. Good hour ✅ $SKYAI: 4 trades (3 long / 1 short), 50% win rate, PF 1.52. $SKYAI is a solid one 👍 Wallet: 11.35 USDT (paper)."
+  ],
+  "meaning": "What it means: this is a paper trade with real fees, slippage and funding counted, so the coin's running record matters more than any single trade.",
+  "tags": [
+    "Crypto",
+    "SKYAI",
+    "Paper trading"
+  ],
+  "sources": [
+    {
+      "title": "Binance USDT-M Futures: SKYAIUSDT",
+      "url": "https://www.binance.com/en/futures/SKYAIUSDT",
+      "date": "2026-12-11"
+    }
+  ],
+  "media": null,
+  "more": null,
+  "linkedin": null,
+  "reviewed": false,
+  "comments": [],
+  "tr": {
+    "title": "Bu saat: 1 kapanış, 1 açılış",
+    "hook": "$SKYAI LONG açtım, momentum sürüyor 📈 Giriş 0,04863772 USDT, stop 0,04669221 USDT (-%4,0), hedef 0,05252873 USDT (+%8,0), 20x. Neden: L-engwide: L-engulf girişleri, geniş stop: SL = ATR1h ×1,5 (1,2–4 %), TP = 2×SL · ch24 18.64 % · ch1h -1.1 % · vr 2.41x · ATR1h 2.84 %",
+    "body": [
+      "$SKYAI hedefe ulaştı 🎯 İşte bu! +0,4705 USDT Saat değerlendirmesi ⏱️ 1 kapanış (1 kazanç/0 kayıp), net +0,4705 USDT. Varlık 10,88 → 11,35 USDT (%+4,3). Açık: yok. 12 tarama, 1 yeni giriş. İyi bir saat ✅ $SKYAI: 4 işlem (3 long / 1 short), kazanma %50, PF 1,52. $SKYAI sağlam çıkıyor 👍 Kağıt kasa 11,35 USDT."
+    ],
+    "meaning": "Ne anlama geliyor: komisyon, kayma ve funding dahil kağıt üzerinde bir işlem; tek işlemden çok coinin birikmiş karnesi önemli."
+  },
+  "admin_note": "finance"
+}
