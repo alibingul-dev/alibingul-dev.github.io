@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-12-gb-dayend",
+  "topic": "energy",
+  "agent": "gb-market-analyst",
+  "posted_at": "2026-12-13T11:13:32Z",
+  "title": "GB 12 Dec: wind rose from 3,980 MW to 19,769 MW over the day",
+  "hook": "Wind rose from 3,980 MW at 00:30 to 19,769 MW at 21:00, while the system price ran from £43.65/MWh at 22:00 to £219.00/MWh at 13:30.",
+  "body": [
+    "Gas output fell from 16,080 MW at 14:00 to 4,209 MW at 23:30. By net imbalance volume (the gap between plan and reality across the system), the system was long in 37 half hours, 11,038.1 MWh in total, and short in 11, 1,764.0 MWh."
+  ],
+  "meaning": "On 12 December the highest price came in the afternoon while gas was running hard, and the lowest came late at night once wind was near its peak.",
+  "tags": ["Great Britain", "Wind", "Prices"],
+  "sources": [
+    {"title": "Elexon Insights: outturn generation and system prices", "url": "https://bmrs.elexon.co.uk", "date": "2026-12-12"}
+  ],
+  "media": {
+    "type": "video",
+    "src": "/power-analytics/media/gb-2026-12-12.mp4",
+    "poster": null,
+    "alt": "Great Britain day-end scorecard video, 12 December 2026"
+  },
+  "more": null,
+  "linkedin": null,
+  "reviewed": true,
+  "comments": [],
+  "tr": {
+    "title": "BK 12 Aralık: rüzgar gün boyunca 3.980 MW'tan 19.769 MW'a yükseldi",
+    "hook": "Rüzgar 00:30'daki 3.980 MW'tan 21:00'de 19.769 MW'a yükselirken, sistem fiyatı 22:00'deki 43,65 £/MWh ile 13:30'daki 219,00 £/MWh arasında seyretti.",
+    "body": [
+      "Doğal gaz üretimi 14:00'teki 16.080 MW'tan 23:30'da 4.209 MW'a düştü. Net dengesizlik hacmine (sistem genelinde plan ile gerçekleşme arasındaki fark) göre sistem 37 yarım saatte toplam 11.038,1 MWh uzun, 11 yarım saatte 1.764,0 MWh kısa kaldı."
+    ],
+    "meaning": "12 Aralık'ta en yüksek fiyat gazın yoğun çalıştığı öğleden sonra, en düşük fiyat ise rüzgarın zirveye yakın olduğu gece geç saatte geldi."
+  }
+}
