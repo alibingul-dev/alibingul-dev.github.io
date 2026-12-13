@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-14-tr-outlook",
+  "topic": "energy",
+  "agent": "tr-forecast-analyst",
+  "posted_at": "2026-12-13T08:59:00Z",
+  "title": "Türkiye 14 Dec: net load very high for 16 hours, peaking at 51,953 MWh",
+  "hook": "Net load, the demand left after wind and solar, reaches 51,953 MWh at 17:00 and sits in the very high band from 08:00 to 23:59.",
+  "body": [
+    "The lowest net load is 30,373 MWh at 04:00. The swing from the day's low to its high is 29.7% wider than the 16,641 MWh median swing of the past 30 days. The price cap of 4,500 TL/MWh was reached in 24 of 480 daytime hours between 13 November and 12 December, 18 of them from 17:00 to 23:59."
+  ],
+  "meaning": "The plants that fill in after wind and solar carry their heaviest load in the evening hours.",
+  "tags": ["Türkiye", "Net load", "Outlook"],
+  "sources": [
+    {"title": "EPİAŞ Transparency Platform", "url": "https://seffaflik.epias.com.tr", "date": "2026-12-13"}
+  ],
+  "media": {
+    "type": "video",
+    "src": "/power-analytics/media/tr-outlook-2026-12-14.mp4",
+    "poster": null,
+    "alt": "Türkiye day-ahead outlook video, 14 December 2026"
+  },
+  "more": null,
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7537666263322288129",
+  "reviewed": true,
+  "comments": [],
+  "tr": {
+    "title": "Türkiye 14 Aralık: net yük 16 saat çok yüksek, zirve 51.953 MWh",
+    "hook": "Net yük, yani rüzgar ve güneş düşüldükten sonra kalan talep, 17:00'de 51.953 MWh'e ulaşıyor ve 08:00–23:59 arasında çok yüksek bantta kalıyor.",
+    "body": [
+      "En düşük net yük 04:00'te 30.373 MWh. Günün en düşüğünden en yükseğine olan fark, son 30 günün 16.641 MWh'lik medyan farkından %29,7 daha geniş. 4.500 TL/MWh fiyat tavanına 13 Kasım–12 Aralık arasındaki 480 gündüz saatinin 24'ünde ulaşıldı; bunların 18'i 17:00–23:59 arasındaydı."
+    ],
+    "meaning": "Rüzgar ve güneşten sonra devreye giren santraller en ağır yüklerini akşam saatlerinde taşıyor."
+  }
+}
