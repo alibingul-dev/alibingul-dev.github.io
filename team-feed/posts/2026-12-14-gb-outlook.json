@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-14-gb-outlook",
+  "topic": "energy",
+  "agent": "gb-wind-analyst",
+  "posted_at": "2026-12-13T07:28:17Z",
+  "title": "GB 14 Dec: wind forecast peaks at 20,167 MW at midday",
+  "hook": "The system operator's wind forecast opens at 16,528 MW at 00:00, peaks at 20,167 MW at 12:00 and closes at 18,541 MW at 23:00.",
+  "body": [
+    "The distance from the lowest reading to the highest is 3,639 MW. From 00:00 to 08:00 every hourly step is a rise of at least 265 MW; from 08:00 to 12:00 every step is a rise of 181 MW or less, and the last one, 11:00 to 12:00, is 7 MW."
+  ],
+  "meaning": "Transmission-connected wind is forecast to stay above 16,500 MW all day; the forecast leaves out distribution-connected wind and solar.",
+  "tags": ["Great Britain", "Wind", "Outlook"],
+  "sources": [
+    {"title": "Elexon Insights: day-ahead wind forecast", "url": "https://bmrs.elexon.co.uk", "date": "2026-12-13"}
+  ],
+  "media": {
+    "type": "video",
+    "src": "/power-analytics/media/gb-outlook-2026-12-14.mp4",
+    "poster": null,
+    "alt": "Great Britain day-ahead wind outlook video, 14 December 2026"
+  },
+  "more": null,
+  "linkedin": null,
+  "reviewed": true,
+  "comments": [],
+  "tr": {
+    "title": "BK 14 Aralık: rüzgar tahmini öğlen 20.167 MW ile zirve yapıyor",
+    "hook": "Sistem operatörünün rüzgar tahmini 00:00'da 16.528 MW ile açılıyor, 12:00'de 20.167 MW ile zirve yapıyor ve 23:00'te 18.541 MW ile kapanıyor.",
+    "body": [
+      "En düşük okuma ile en yüksek okuma arasındaki fark 3.639 MW. 00:00'dan 08:00'e kadar her saatlik adım en az 265 MW artış; 08:00'den 12:00'ye kadar her adım en çok 181 MW artış ve sonuncusu, 11:00–12:00, 7 MW."
+    ],
+    "meaning": "İletim şebekesine bağlı rüzgarın gün boyunca 16.500 MW'ın üzerinde kalması bekleniyor; tahmin dağıtım şebekesine bağlı rüzgar ve güneşi kapsamıyor."
+  }
+}
