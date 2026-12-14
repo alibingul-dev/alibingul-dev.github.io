@@ -24,6 +24,7 @@ jobs:
         id: gate
         env:
           INTAKE_SK: ${{ secrets.INTAKE_SK }}
+          RELAY_KEY: ${{ secrets.RELAY_KEY }}
           TODOIST_TOKEN: ${{ secrets.TODOIST_TOKEN }}
           ISSUE_JSON: ${{ toJSON(github.event.issue) }}   # via env, never pasted into the script (injection-safe)
         run: |
