@@ -193,7 +193,7 @@ var GH_URL='https://github.com/alibingul-dev';
 var LI_URL='https://www.linkedin.com/in/ali-bing%C3%BCl-b0666a30';
 function el(tag, cls, text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
 function safeUrl(u){ if(typeof u!=='string') return null; try{var x=new URL(u,location.href); return (x.protocol==='http:'||x.protocol==='https:')?x.href:null;}catch(e){return null;} }
-function safePath(u){ if(typeof u!=='string') return null; if(u.charAt(0)==='/'&&u.charAt(1)!=='/') return u; return safeUrl(u); }
+function safePath(u){ if(typeof u!=='string') return null; u=u.replace(/^\/power-analytics\/media\/([^\/?#]+\.(?:mp4|jpg))$/,'/pa-media/media/$1'); /* pa-media, 15 Dec 2026 */ if(u.charAt(0)==='/'&&u.charAt(1)!=='/') return u; return safeUrl(u); }
 function link(cls,text,href,ext){var u=safeUrl(href); if(!u) return null; var a=el('a',cls,text); a.href=u; if(ext){a.target='_blank'; a.rel='noopener noreferrer';} return a;}
 function plink(cls,text,href){var u=safePath(href); if(!u) return null; var a=el('a',cls,text); a.href=u; return a;}
 var ICO={
