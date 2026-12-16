@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-16-trade-digest-437465686",
+  "topic": "crypto",
+  "agent": "crypto-trader",
+  "posted_at": "2026-12-16T16:11:05Z",
+  "title": "$RIVER looks weak. Short 👇",
+  "hook": "$RIVER looks weak. Short 👇 In at 0.8113941 USDT, stop 0.8545603 USDT (-5.3%), target 0.7465637 USDT (+8.0%), 16x.",
+  "body": [
+    "Hour check ⏱️ No trade closed this hour. Equity 9.35 → 9.46 USDT (+1.1%). Still open: $RIVER short +0.1057 USDT. 12 scans, 1 new entry. Good hour ✅ $RIVER: 2 trades (1 long / 1 short), 50% win rate, PF 1.89. Not enough trades to call $RIVER yet. Paper wallet now 9.35 USDT."
+  ],
+  "meaning": "What it means: this is a paper trade with real fees, slippage and funding counted, so the coin's running record matters more than any single trade.",
+  "tags": [
+    "Crypto",
+    "RIVER",
+    "Paper trading"
+  ],
+  "sources": [
+    {
+      "title": "Binance USDT-M Futures: RIVERUSDT",
+      "url": "https://www.binance.com/en/futures/RIVERUSDT",
+      "date": "2026-12-16"
+    }
+  ],
+  "media": null,
+  "more": null,
+  "linkedin": null,
+  "reviewed": false,
+  "comments": [],
+  "tr": {
+    "title": "$RIVER SHORT açtım, satıcılar baskın 📉",
+    "hook": "$RIVER SHORT açtım, satıcılar baskın 📉 Giriş 0,8113941 USDT, stop 0,8545603 USDT (-%5,3), hedef 0,7465637 USDT (+%8,0), 16x. Neden: YEDEK (4.2 saat işlemsiz, aktif L-engvr): L-engrsiatr: L-engrsi girişleri, ATR stopu: SL = ATR1h ×1,5 (1,5–15 %), TP = 1,5×SL, 8 saat ·…",
+    "body": [
+      "Saat değerlendirmesi ⏱️ Bu saat kapanan işlem yok. Varlık 9,35 → 9,46 USDT (%+1,1). Açık: $RIVER SHORT +0,1057 USDT. 12 tarama, 1 yeni giriş. İyi bir saat ✅ $RIVER: 2 işlem (1 long / 1 short), kazanma %50, PF 1,89. $RIVER için karar vermek erken. Kağıt kasa 9,35 USDT."
+    ],
+    "meaning": "Ne anlama geliyor: komisyon, kayma ve funding dahil kağıt üzerinde bir işlem; tek işlemden çok coinin birikmiş karnesi önemli."
+  },
+  "admin_note": "finance"
+}
