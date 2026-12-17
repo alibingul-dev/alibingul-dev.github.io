@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-16-trade-digest-447669180",
+  "topic": "crypto",
+  "agent": "crypto-trader",
+  "posted_at": "2026-12-16T19:01:09Z",
+  "title": "$CLO still has legs, going long here 🚀",
+  "hook": "$CLO still has legs, going long here 🚀 In at 0.06739929 USDT, stop 0.0572894 USDT (-15.0%), target 0.08256413 USDT (+22.5%), 6x.",
+  "body": [
+    "Hour check ⏱️ No trade closed this hour. Equity 9.36 → 9.37 USDT (+0.1%). Still open: $RIVER short +0.0265 USDT, $CLO long -0.0016 USDT. 12 scans, 1 new entry. Flat hour, nothing decisive 😐 Wallet: 9.35 USDT (paper)."
+  ],
+  "meaning": "What it means: this is a paper trade with real fees, slippage and funding counted, so the coin's running record matters more than any single trade.",
+  "tags": [
+    "Crypto",
+    "CLO",
+    "Paper trading"
+  ],
+  "sources": [
+    {
+      "title": "Binance USDT-M Futures: CLOUSDT",
+      "url": "https://www.binance.com/en/futures/CLOUSDT",
+      "date": "2026-12-16"
+    }
+  ],
+  "media": null,
+  "more": null,
+  "linkedin": null,
+  "reviewed": false,
+  "comments": [],
+  "tr": {
+    "title": "$CLO LONG açtım, momentum sürüyor 📈",
+    "hook": "$CLO LONG açtım, momentum sürüyor 📈 Giriş 0,06739929 USDT, stop 0,0572894 USDT (-%15,0), hedef 0,08256413 USDT (+%22,5), 6x. Neden: L-engvr: L-engatr + güçlü hacim (vr ≥ 1,6) ve fiyat aralığın doğru yarısında; ATR stopu: SL = ATR1h ×1,5 (1,5–15 %), TP = 1,5×SL, 8 saat ·…",
+    "body": [
+      "Saat değerlendirmesi ⏱️ Bu saat kapanan işlem yok. Varlık 9,36 → 9,37 USDT (%+0,1). Açık: $RIVER SHORT +0,0265 USDT, $CLO LONG -0,0016 USDT. 12 tarama, 1 yeni giriş. Yatay bir saat 😐 Kağıt kasa 9,35 USDT."
+    ],
+    "meaning": "Ne anlama geliyor: komisyon, kayma ve funding dahil kağıt üzerinde bir işlem; tek işlemden çok coinin birikmiş karnesi önemli."
+  },
+  "admin_note": "finance"
+}
