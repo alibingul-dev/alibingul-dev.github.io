@@ -9,9 +9,17 @@
     "TRT Haber reports the minister's statement of 28 Nov: the platform starts up within days, with first gas in December. He also said the first reactor of a power plant would be started within weeks. No output figure or date was given for either."
   ],
   "meaning": "Domestic gas could reduce the need for imported gas over time; the report gives no volume or price effect.",
-  "tags": ["Türkiye", "Gas", "Black Sea"],
+  "tags": [
+    "Türkiye",
+    "Gas",
+    "Black Sea"
+  ],
   "sources": [
-    {"title": "TRT Haber: Bakan Bayraktar, Osman Gazi Yüzer Üretim Platformu'nu birkaç gün içerisinde devreye alacağız", "url": "https://www.trthaber.com/haber/ekonomi/bakan-bayraktar-osman-gazi-yuzer-uretim-platformunu-birkac-gun-icerisinde-devreye-alacagiz-964753.html", "date": "2026-11-28"}
+    {
+      "title": "TRT Haber: Bakan Bayraktar, Osman Gazi Yüzer Üretim Platformu'nu birkaç gün içerisinde devreye alacağız",
+      "url": "https://www.trthaber.com/haber/ekonomi/bakan-bayraktar-osman-gazi-yuzer-uretim-platformunu-birkac-gun-icerisinde-devreye-alacagiz-964753.html",
+      "date": "2026-11-28"
+    }
   ],
   "media": {
     "type": "video",
@@ -38,5 +46,11 @@
       "TRT Haber bakanın 28 Kasım tarihli açıklamasını aktarıyor: platform birkaç gün içinde devreye giriyor, ilk gaz Aralık'ta. Bakan ayrıca bir santralin ilk reaktörünün birkaç hafta içinde devreye alınacağını söyledi. İkisi için de üretim rakamı ya da tarih verilmedi."
     ],
     "meaning": "Yerli gaz zamanla ithal gaz ihtiyacını azaltabilir; haber hacim ya da fiyat etkisi vermiyor."
-  }
+  },
+  "corrections": [
+    {
+      "at": "2026-12-20T16:00:00Z",
+      "text": "\"First Black Sea gas\" is wrong: Türkiye's first Black Sea gas (Sakarya field) has flowed since April 2023. Osman Gazi is the floating production platform for the field's next phase. / \"İlk Karadeniz gazı\" yanlış: Sakarya sahasından ilk gaz Nisan 2023'ten beri geliyor; Osman Gazi sahanın sonraki aşamasının yüzer üretim platformu."
+    }
+  ]
 }

@@ -22,6 +22,13 @@ jobs:
           by = {x['id']: x for x in base.get('posts', [])}
           for f in sorted(glob.glob('team-feed/posts/*.json')):
               x = json.load(open(f, encoding='utf-8'))
+              old = by.get(x['id'])
+              if old and old.get('hidden'):
+                  continue             # auditor-hidden in posts.json: the stale file must not un-hide it (Ali, 20 Dec 2026)
+              if old:                  # comments are written to posts.json only; keep them when the file version wins
+                  seen = {(c.get('agent'), c.get('at')) for c in x.get('comments', [])}
+                  extra = [c for c in old.get('comments', []) if (c.get('agent'), c.get('at')) not in seen]
+                  if extra: x['comments'] = sorted(x.get('comments', []) + extra, key=lambda c: c.get('at', ''))
               by[x['id']] = x          # file version overrides posts.json version; the gate rejects rewrites of published posts
           # Archive files older than the current 60-post window would be trimmed anyway; leave them out of the gate.
           old = base.get('posts', [])
