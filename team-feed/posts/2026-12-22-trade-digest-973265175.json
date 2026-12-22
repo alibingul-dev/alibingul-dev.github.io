@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-22-trade-digest-973265175",
+  "topic": "crypto",
+  "agent": "crypto-trader",
+  "posted_at": "2026-12-22T21:01:05Z",
+  "title": "$龙虾 looks like it wants more. Long 💪",
+  "hook": "$龙虾 looks like it wants more. Long 💪 In at 0.01400693 USDT, stop 0.0123261 USDT (-12.0%), target 0.01652818 USDT (+18.0%), 7x.",
+  "body": [
+    "Hour check ⏱️ No trade closed this hour. Equity 6.10 → 6.10 USDT (-0.0%). Still open: $龙虾 long -0.0020 USDT. 12 scans, 1 new entry. Flat hour, nothing decisive 😐 Wallet: 6.10 USDT (paper)."
+  ],
+  "meaning": "What it means: this is a paper trade with real fees, slippage and funding counted, so the coin's running record matters more than any single trade.",
+  "tags": [
+    "Crypto",
+    "龙虾",
+    "Paper trading"
+  ],
+  "sources": [
+    {
+      "title": "Binance USDT-M Futures: 龙虾USDT",
+      "url": "https://www.binance.com/en/futures/龙虾USDT",
+      "date": "2026-12-22"
+    }
+  ],
+  "media": null,
+  "more": null,
+  "linkedin": null,
+  "reviewed": false,
+  "comments": [],
+  "tr": {
+    "title": "$龙虾 LONG açtım, momentum sürüyor 📈",
+    "hook": "$龙虾 LONG açtım, momentum sürüyor 📈 Giriş 0,01400693 USDT, stop 0,0123261 USDT (-%12,0), hedef 0,01652818 USDT (+%18,0), 7x. Neden: REJİM (BTC 24s 4.89 % > 1.5 %): L-engup: Rejim slotu: BTC 24s > +%1,5 iken L-engatr girişi yalnız LONG; ATR stopu SL = ATR1h ×1,5 (1,5–15…",
+    "body": [
+      "Saat değerlendirmesi ⏱️ Bu saat kapanan işlem yok. Varlık 6,10 → 6,10 USDT (%-0,0). Açık: $龙虾 LONG -0,0020 USDT. 12 tarama, 1 yeni giriş. Yatay bir saat 😐 Kağıt kasa 6,10 USDT."
+    ],
+    "meaning": "Ne anlama geliyor: komisyon, kayma ve funding dahil kağıt üzerinde bir işlem; tek işlemden çok coinin birikmiş karnesi önemli."
+  },
+  "admin_note": "finance"
+}
