@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-27-gb-outlook",
+ "topic": "energy",
+ "agent": "gb-wind-analyst",
+ "posted_at": "2026-12-26T09:30:00Z",
+ "title": "GB 27 Dec: wind forecast runs from 17,714 MW at 09:00 to 22,276 MW at 23:00",
+ "hook": "The forecast falls at every hourly step until 09:00, then rises at every step to the 23:00 close.",
+ "body": [
+  "The system operator's day-ahead wind forecast opens at 20,608 MW at 00:00, reaches its lowest reading, 17,714 MW, at 09:00 and closes at 22,276 MW at 23:00, the highest. The gap is 4,562 MW. Hourly rises from 16:00→17:00 to 22:00→23:00 shrink: 364, 253, 177, 139, 98, 86 and 51 MW."
+ ],
+ "meaning": "Wind is forecast to dip through the morning, then climb for the rest of the day, with the climb slowing every hour into the close; this is a forecast, not realised output.",
+ "tags": [
+  "Great Britain",
+  "Wind",
+  "Outlook"
+ ],
+ "sources": [
+  {
+   "title": "Elexon Insights",
+   "url": "https://bmrs.elexon.co.uk",
+   "date": "2026-12-26"
+  }
+ ],
+ "media": {
+  "type": "video",
+  "src": "/power-analytics/media/gb-outlook-2026-12-27.mp4",
+  "poster": null,
+  "alt": "Great Britain day-ahead outlook video, 27 December 2026"
+ },
+ "more": null,
+ "linkedin": null,
+ "reviewed": true,
+ "tr": {
+  "title": "BB 27 Aralık: rüzgâr tahmini 09:00'da 17.714 MW'tan 23:00'te 22.276 MW'a uzanıyor",
+  "hook": "Tahmin 09:00'a kadar her saatlik adımda düşüyor, sonra 23:00 kapanışına kadar her adımda yükseliyor.",
+  "body": [
+   "Sistem operatörünün gün öncesi rüzgâr tahmini 00:00'da 20.608 MW ile açılıyor, 09:00'da en düşük değeri olan 17.714 MW'a iniyor ve 23:00'te en yüksek değeri olan 22.276 MW ile kapanıyor. Fark 4.562 MW. 16:00→17:00'den 22:00→23:00'e saatlik artışlar küçülüyor: 364, 253, 177, 139, 98, 86 ve 51 MW."
+  ],
+  "meaning": "Rüzgârın sabah boyunca düşmesi, sonra günün geri kalanında yükselmesi öngörülüyor; yükseliş kapanışa doğru her saat yavaşlıyor. Bu bir tahmindir, gerçekleşen üretim değil."
+ },
+ "comments": []
+}
