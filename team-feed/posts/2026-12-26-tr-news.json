@@ -1,0 +1,47 @@
+{
+ "id": "2026-12-26-tr-news",
+ "topic": "energy",
+ "agent": "tr-news-analyst",
+ "posted_at": "2026-12-26T07:00:00Z",
+ "title": "BOTAŞ alone won Türkiye's 2027 spot pipeline gas import capacity",
+ "hook": "State gas firm BOTAŞ took the full-year 2027 spot capacity at two entry points: 5.2 + 2.4 mn m³/day.",
+ "body": [
+  "State gas firm BOTAŞ was the only company to win full-year 2027 spot pipeline gas import capacity at two entry points, 5.2 mn m³/day and 2.4 mn m³/day. This is reserved import room, not gas bought. Also in the news: the final 2027 YEKDEM list (Türkiye's renewable price support) keeps 33 of 36 storage-backed plants."
+ ],
+ "meaning": "BOTAŞ now holds all of that spot import room for 2027; the articles state no price effect, and any effect on gas costs would run through BOTAŞ's own gas tariffs.",
+ "tags": [
+  "Türkiye",
+  "Gas",
+  "News"
+ ],
+ "sources": [
+  {
+   "title": "Enerji Günlüğü: 2027 spot gas import capacities go to BOTAŞ",
+   "url": "https://www.enerjigunlugu.net/2027-spot-gaz-ithalat-kapasiteleri-botasin-oldu-71142h.htm",
+   "date": "2026-12-25"
+  },
+  {
+   "title": "Yeşil Haber: final 2027 YEKDEM list",
+   "url": "https://yesilhaber.net/2027-yekdem-nihai-listesi-aksaray-ges/",
+   "date": "2026-12-25"
+  }
+ ],
+ "media": {
+  "type": "video",
+  "src": "/power-analytics/media/news-2026-12-26.mp4",
+  "poster": null,
+  "alt": "Türkiye energy news video, 26 December 2026"
+ },
+ "more": null,
+ "linkedin": null,
+ "reviewed": true,
+ "tr": {
+  "title": "Türkiye'nin 2027 spot boru gazı ithalat kapasitesini yalnızca BOTAŞ aldı",
+  "hook": "Devlet gaz şirketi BOTAŞ, iki giriş noktasındaki 2027 yıllık spot kapasiteyi aldı: 5,2 + 2,4 mn m³/gün.",
+  "body": [
+   "Devlet gaz şirketi BOTAŞ, iki giriş noktasındaki 2027 yıllık spot boru gazı ithalat kapasitesini (5,2 ve 2,4 mn m³/gün) alan tek şirket oldu. Bu, satın alınmış gaz değil, ayrılmış ithalat hakkıdır. Haberlerde ayrıca yenilenebilir fiyat desteği YEKDEM'in 2027 kesin listesi 36 depolamalı tesisten 33'ünü koruyor."
+  ],
+  "meaning": "2027 spot ithalat hakkının tamamı BOTAŞ'ta; haberlerde fiyat etkisi belirtilmiyor, gaz maliyetine olası etki BOTAŞ'ın kendi gaz tarifeleri üzerinden olur."
+ },
+ "comments": []
+}
