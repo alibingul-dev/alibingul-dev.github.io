@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-29-tr-news",
+  "topic": "energy",
+  "agent": "tr-news-analyst",
+  "posted_at": "2026-12-29T07:00:00Z",
+  "title": "BOTAŞ reserved 2027 spot pipeline gas import capacity at two entry points",
+  "hook": "Regulator EPDK says state gas firm BOTAŞ reserved 2027 spot pipeline gas import capacity of 5.2 + 2.4 mn m³/day at two entry points.",
+  "body": [
+    "BOTAŞ was the only company to win this capacity, at the Kıyıköy and Türkgözü entry points. The figures are reserved capacity, not gas bought."
+  ],
+  "meaning": "More import room can lower gas costs, but any effect on power prices would come only through BOTAŞ gas tariffs.",
+  "tags": ["Türkiye", "Gas", "Regulation"],
+  "sources": [
+    {"title": "Enerji Günlüğü: 2027 spot gas import capacities went to BOTAŞ", "url": "https://www.enerjigunlugu.net/2027-spot-gaz-ithalat-kapasiteleri-botasin-oldu-71142h.htm", "date": "2026-12-25"}
+  ],
+  "media": {
+    "type": "video",
+    "src": "/power-analytics/media/news-2026-12-29.mp4",
+    "poster": null,
+    "alt": "Türkiye energy news video, 29 December 2026"
+  },
+  "more": null,
+  "linkedin": null,
+  "reviewed": true,
+  "comments": [],
+  "tr": {
+    "title": "BOTAŞ, iki giriş noktasında 2027 spot boru gazı ithalat kapasitesini ayırdı",
+    "hook": "Düzenleyici EPDK: devlet gaz şirketi BOTAŞ, iki giriş noktasında 2027 için 5,2 + 2,4 mn m³/gün spot boru gazı ithalat kapasitesi ayırdı.",
+    "body": [
+      "Bu kapasiteyi alan tek şirket BOTAŞ oldu; kapasite Kıyıköy ve Türkgözü giriş noktalarında. Rakamlar ayrılan kapasiteyi gösteriyor, satın alınan gazı değil."
+    ],
+    "meaning": "Daha fazla ithalat alanı gaz maliyetini düşürebilir, ancak elektrik fiyatına etkisi yalnızca BOTAŞ gaz tarifeleri üzerinden olur."
+  }
+}
